@@ -8,14 +8,13 @@ redirect_from:
   - /about.html
 ---
 
-I am current a PhD student enrolled in the HKUST(GZ) in 24 fall. I have conducted research on Generative Retrieval of Multi-Modal Database in Medical Joint Lab of Prof.Lei CHEN. I obtained my M.E. of statistics from Central South University (CSU) with Prof.Muzhou HOU in 2023, and B.E. of Applied Mathematics from TaiYuan University of Technology (TYUT) in 2019.
+I am a PhD student at The Hong Kong University of Science and Technology (Guangzhou), where I work with Professor Lei Chen. My research focuses on **large-scale biomedical retrieval**, especially how retrieval systems can preserve the evidence needed for a specific question or query. I study this problem across pathology images and biomedical literature: finding visually and structurally similar regions in whole-slide images, and selecting passages that jointly support an answer to a biomedical question.
 
-My research interest includes statistics in machine learning method, dataset evaluation and qualification, learning with noise labels (LNL), Large Language Model, Retrieval Augmented Generation and deep learning applications in Recommendation System and Medical Images
+## Selected research
 
-I am proficient in Python programming and specialize in the application of the PyTorch deep learning framework. Additionally, I am experienced in using third-party packages, such as Matplotlib, Scikit-learn, and PyQt5, and am familiar with the Huawei FuxiCTR open-source framework. I have demonstrated my language proficiency by passing the CET-6 and spoken English tests, and have also obtained a score of 6.5 in the IELTS exam.
+- **URICA** (CVPR 2026). Region retrieval for whole-slide pathology images. URICA represents arbitrary regions using semantic tessellation and matches them across changes in rotation and scale. [Project page](https://mcaloma.github.io/URICA_page/) · [Paper](https://openaccess.thecvf.com/content/CVPR2026/papers/Su_URICA_A_Uniformity_Region_Affine_Identifier_Capture_Algorithm_for_Arbitrary_CVPR_2026_paper.pdf) · [Code](https://github.com/HKUSTMDI/URICA-CVPR26)
+- **SCAR** (arXiv preprint, 2025). A framework for characterizing multimodal datasets in terms of scale, coverage, authenticity, and richness. [Preprint](https://arxiv.org/abs/2508.19659)
 
+Before starting my PhD in 2024, I completed a master's degree in statistics at Central South University in 2023 and a bachelor's degree in applied mathematics at Taiyuan University of Technology in 2019.
 
-For more info
-------
-
-You can fine my [CV](/files/CV_Su_Ri.pdf) for more information.
+[Publications](/publications/) · [Curriculum vitae](/cv/)

@@ -9,8 +9,8 @@ redirect_from:
 
 {% include base_path %}
 
-* 2026.02.21 --- 🎆 Our latest work "URICA: A Uniformity Region Affine Identifier Capture Algorithm for Arbitrary Region Retrieval in Pathology Images" has been accepted by CVPR 2026! 
-* 2025.08.31 --- Our latest work "SCAR: A Characterization Scheme for Multi-Modal Dataset" has been pulished on arxiv.
+* 2026.02.21: [URICA](https://mcaloma.github.io/URICA_page/) was accepted to CVPR 2026.
+* 2025.08.31: [SCAR](https://arxiv.org/abs/2508.19659) is now available as an arXiv preprint.
 * 2024.07.04 --- I get offer from HKUST(GZ) as PhD in 24 fall.
 * 2023.08.12 --- I will move to HKUST(GZ) as a research assistant in September 2023.
 * 2023.06.20 --- I graduated from Central South University with a Master of Science degree in statistics.
