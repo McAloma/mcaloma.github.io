@@ -6,8 +6,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% include seo.html %}
-  <link rel="icon" href="{{ '/images/mcaloma.svg' | relative_url }}" type="image/svg+xml">
-  <link rel="preload" href="{{ '/assets/fonts/source-serif-4.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="{{ '/images/pixel/tabby.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/fonts/pixelify-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/dm-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <script>
     // Read preferences before first paint. English and light mode also work without scripts.
@@ -17,12 +17,13 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="{{ '/assets/css/folio.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/adventure.css' | relative_url }}">
   <script defer src="{{ '/assets/js/folio.js' | relative_url }}"></script>
   {% if page.url == '/' %}
-    <link rel="stylesheet" href="{{ '/assets/css/workshop.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/workshop.css' | relative_url }}?v=pixel">
+    <link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}?v=pixel">
     <script defer src="{{ '/assets/js/techniques.js' | relative_url }}"></script>
-    <script defer src="{{ '/assets/js/workshop.js' | relative_url }}"></script>
+    <script defer src="{{ '/assets/js/workshop.js' | relative_url }}?v=pixel"></script>
   {% endif %}
 </head>
 <body id="top">
@@ -30,7 +31,7 @@
   <header class="mast">
     <div class="wrap mast-row">
       <a class="wordmark" href="{{ '/' | relative_url }}">
-        <img src="{{ '/images/mcaloma.svg' | relative_url }}" alt="" width="40" height="40">McAloma
+        <img src="{{ '/images/pixel/tabby.svg' | relative_url }}" alt="" width="40" height="40">McAloma
       </a>
       <nav id="navigation" aria-label="Navigation">
         <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{% include duo.html en="Home" zh="首页" %}</a>

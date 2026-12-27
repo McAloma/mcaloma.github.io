@@ -1,0 +1,122 @@
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("../fonts/pixelify-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --pixel: "Pixelify Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --paper: #fff5d9;
+  --ink: #432638;
+  --text: #48313a;
+  --accent: #136969;
+  --line: #d6ad7b;
+  --muted: #77544a;
+  --tint: #f6e5ba;
+  --marker: #ffda88;
+  --parchment: #ffefc6;
+  --shine: #fffadd;
+  --shadow: #dfa96f;
+  --outline: #301a2e;
+  --seam: #9c522f;
+  --trim: #f3ab58;
+  --wood: #613033;
+  --corners: polygon(0 9px, 4px 9px, 4px 4px, 9px 4px, 9px 0, calc(100% - 9px) 0,
+    calc(100% - 9px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 9px, 100% 9px,
+    100% calc(100% - 9px), calc(100% - 4px) calc(100% - 9px),
+    calc(100% - 4px) calc(100% - 4px), calc(100% - 9px) calc(100% - 4px),
+    calc(100% - 9px) 100%, 9px 100%, 9px calc(100% - 4px), 4px calc(100% - 4px),
+    4px calc(100% - 9px), 0 calc(100% - 9px));
+}
+:root[data-theme="dark"] {
+  --paper: #1a1930;
+  --ink: #fff4cb;
+  --text: #f6e9de;
+  --accent: #80efe3;
+  --line: #625577;
+  --muted: #cbbcd4;
+  --tint: #34314f;
+  --marker: #613654;
+  --parchment: #2d2847;
+  --shine: #544569;
+  --shadow: #18152b;
+  --wood: #2b203d;
+  --seam: #704054;
+  --trim: #d58454;
+  --outline: #130f23;
+}
+[hidden] { display: none !important; }
+.pixel-icon { width: 1.22em; height: 1.22em; flex-shrink: 0; }
+.mast-row, .counter, .colophon { width: min(1190px, 91%); margin-inline: auto; }
+.mast {
+  background: var(--wood);
+  color: #fff4dc;
+  border-block: 3px solid var(--outline);
+  box-shadow: inset 0 3px var(--seam), inset 0 -3px #361c30, inset 0 -5px #965235;
+}
+.mast-row { min-height: 66px; }
+.wordmark, .prose > h1, .prose h2, .journal h2 {
+  font-family: var(--pixel);
+  letter-spacing: -.035em;
+  font-weight: 700;
+}
+.wordmark { font-size: 1.87rem; color: #ffdb83; gap: .55rem; text-shadow: 2px 3px #30192a; }
+.wordmark img { width: 41px; height: 39px; }
+nav { gap: clamp(.6rem, 1.45vw, 1.45rem); }
+nav a { color: #ffefd9; font-weight: 640; line-height: 1.2; padding: .55rem .2rem; }
+nav a:hover { color: #ffe485; }
+nav a[aria-current] {
+  color: #442438;
+  background: #ffd778;
+  padding-inline: .83rem;
+  box-shadow: inset 0 3px #ffefa6, inset 0 -4px #db8444, 0 0 0 2px #30192a, 0 3px #30192a;
+  border-radius: 3px;
+}
+nav a[aria-current]::after { display: none; }
+.tools { gap: .5rem; margin-right: 0; }
+.tools::before { display: none; }
+.tools button {
+  border: 2px solid var(--outline);
+  background: #47273a;
+  box-shadow: inset 0 2px #885052, 0 2px var(--outline);
+  border-radius: 5px;
+  color: #ffecb1;
+  width: 39px;
+  height: 36px;
+}
+#language { font-weight: 700; }
+.tools button:hover { background: #714048; }
+.tools button:active, nav a[aria-current]:active { translate: 0 2px; }
+.mast :focus-visible { outline-color: #ffdc84; }
+.prose > h1 { font-size: clamp(2rem, 4.2vw, 3.3rem); }
+.prose .work h3, .prose .entry h2 { font-family: var(--sans); letter-spacing: -.025em; }
+.prose .venue { border-radius: 0; }
+.prose .entry-photo img, .group-photo img { box-shadow: 0 0 0 2px var(--line); border-radius: 1px; }
+.colophon { border-top: 2px dashed var(--line); }
+
+@media (max-width: 1100px) {
+  .mast-row { width: 94%; gap: 1rem; }
+  .wordmark { font-size: 1.64rem; }
+  nav a { padding-inline: .08rem; font-size: .88rem; }
+  nav { gap: 1.15vw; }
+}
+@media (max-width: 910px) {
+  .mast-row { width: 91%; min-height: 59px; gap: 0; }
+  .mast-row:has(nav.open) { padding-top: 10px; }
+  .tools { gap: 6px; }
+  .tools button { width: 36px; height: 34px; }
+  .wordmark { gap: .4rem; font-size: 1.5rem; }
+  .wordmark img { width: 34px; height: 34px; }
+  nav { gap: .5rem; padding-top: .9rem; }
+  nav a { font-size: .9rem; }
+  nav a[aria-current] { padding-inline: .55rem; }
+}
+@media (max-width: 380px) {
+  .tools button { width: 33px; height: 32px; }
+  .wordmark { font-size: 1.36rem; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --paper: white; --ink: black; --text: black; --muted: #333; --accent: black; }
+}

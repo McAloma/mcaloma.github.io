@@ -13,11 +13,38 @@
   const skins = shop.querySelectorAll('[data-skin]');
   if (!fx || !diagram || !window.drawTechnique) return;
 
+  // The two art sets share the same paper IDs, but the equipment sits at
+  // slightly different points in each illustration.
+  const art = document.querySelector('#art-style');
+  const sprites = shop.querySelectorAll('img[data-original]');
+  for (const sprite of sprites) sprite.dataset.pixel = sprite.getAttribute('src');
+  function setArt(style) {
+    shop.dataset.art = style;
+    for (const sprite of sprites) {
+      if (sprite.getAttribute('src') !== sprite.dataset[style]) sprite.src = sprite.dataset[style];
+    }
+  }
+  let initialArt = 'pixel';
+  try { if (localStorage.getItem('mc-art') === 'original') initialArt = 'original'; } catch {}
+  setArt(initialArt);
+  art.hidden = false;
+  art.addEventListener('click', () => {
+    const style = shop.dataset.art === 'pixel' ? 'original' : 'pixel';
+    setArt(style);
+    try { localStorage.setItem('mc-art', style); } catch {}
+    measure();
+  });
+
   // Focal points on the displayed artwork, including the two mirrored skins.
   const origins = {
     urica: [.26, .44], scar: [.21, .2], dephn: [.09, .69], phn: [.19, .62],
     'mesic-3d': [.25, .49], mesic: [.27, .62], hires: [.08, .57], scarnet: [.3, .61],
     fafcnn: [.48, .46], dadin: [.54, .102], omcnic: [.43, .75], 'pos-clasnet': [.24, .16]
+  };
+  const pixelOrigins = {
+    urica: [.25, .42], scar: [.19, .16], dephn: [.07, .73], phn: [.18, .65],
+    'mesic-3d': [.18, .49], mesic: [.22, .61], hires: [.083, .55], scarnet: [.3, .64],
+    fafcnn: [.49, .46], dadin: [.52, .068], omcnic: [.42, .77], 'pos-clasnet': [.18, .1]
   };
   let current, skin, color, start, frame, progress = 0;
   let source, target, length, radius;
@@ -31,13 +58,20 @@
     magic.width = Math.round(rect.width * dpr);
     magic.height = Math.round(rect.height * dpr);
     fx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const [x, y] = origins[current];
-    source = [actor.left - rect.left + actor.width * x, actor.top - rect.top + actor.height * y];
+    const [x, y] = (shop.dataset.art === 'pixel' ? pixelOrigins : origins)[current];
+    // Match object-fit: contain, aligned to the bottom center of the slot.
+    const ratio = skin.naturalWidth / skin.naturalHeight || 1;
+    const width = Math.min(actor.width, actor.height * ratio);
+    const height = Math.min(actor.height, actor.width / ratio);
+    source = [
+      actor.left - rect.left + (actor.width - width) / 2 + width * x,
+      actor.bottom - rect.top - height * (1 - y)
+    ];
     target = panel.bottom < actor.top + actor.height * .2
       ? [panel.left - rect.left + panel.width * .76, panel.bottom - rect.top - 2]
       : [panel.right - rect.left - 3, panel.top - rect.top + panel.height * .46];
     length = Math.hypot(target[0] - source[0], target[1] - source[1]);
-    radius = Math.max(8, Math.min(26, actor.width / 14));
+    radius = Math.max(8, Math.min(26, width / 14));
     effects();
   }
 
@@ -216,7 +250,7 @@
   }
   function equip(item, reveal = true) {
     current = item.dataset.item;
-    // Keep the selected spell shareable without adding a history entry per click.
+    // Keep the selected paper shareable without adding a history entry per click.
     if (reveal && location.hash !== '#equip-' + current) {
       history.replaceState(history.state, '', '#equip-' + current);
     }
@@ -241,8 +275,11 @@
       if (event.key === ' ') {
         event.preventDefault();
         equip(item);
+        return;
       }
-      const delta = {ArrowDown: 6, ArrowUp: -6, ArrowLeft: -1, ArrowRight: 1}[event.key];
+      if (!event.key.startsWith('Arrow')) return;
+      const columns = getComputedStyle(item.parentElement).gridTemplateColumns.split(' ').length;
+      const delta = {ArrowDown: columns, ArrowUp: -columns, ArrowLeft: -1, ArrowRight: 1}[event.key];
       if (!delta) return;
       event.preventDefault();
       items[(index + delta + items.length) % items.length].focus();
@@ -261,4 +298,7 @@
   window.addEventListener('hashchange', fromLink);
   const observer = new ResizeObserver(measure);
   for (const element of [stage, projection, ...skins]) observer.observe(element);
+  for (const actor of skins) actor.addEventListener('load', () => {
+    if (actor === skin) measure();
+  });
 })();

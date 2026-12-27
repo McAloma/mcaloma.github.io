@@ -1,8 +1,8 @@
 /* The home page continues below the shop as two aligned chronologies. */
 .journal-inner {
-  --brass: #e5bd78;
-  --rule: rgb(229 189 120 / 32%);
-  width: min(1160px, 91%);
+  --brass: var(--accent);
+  --rule: var(--line);
+  width: min(1190px, 91%);
   padding-block: 1.1rem clamp(2.4rem, 5.5vw, 4.6rem);
 }
 .journal-index,
@@ -53,8 +53,8 @@
   border-bottom: 1px solid var(--rule);
 }
 .journal-heading h2 {
-  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
-  font-weight: 560;
+  font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+  font-weight: 680;
   letter-spacing: -.02em;
   gap: .55rem;
 }
@@ -97,8 +97,8 @@
   width: .43rem;
   height: .43rem;
   border: 1px solid var(--brass);
-  border-radius: 0;
-  transform: rotate(45deg);
+  border-radius: 1px;
+  box-shadow: 1px 1px var(--line);
   background: transparent;
 }
 .journal-columns li:first-child::before { background: var(--brass); }

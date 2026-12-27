@@ -7,14 +7,14 @@ layout: folio
   <div class="wrap journal-inner">
     <div class="journal-index" id="selected-research">
       <a href="{{ '/publications/' | relative_url }}">
-        {% include glyph.html name="book" %}{% include duo.html en="All publications" zh="全部论文" %}{% include glyph.html name="arrow" %}
+        {% include pixel-icon.html name="book" %}{% include duo.html en="All publications" zh="全部论文" %}{% include glyph.html name="arrow" %}
       </a>
     </div>
 
     <div class="journal-columns">
       <section aria-labelledby="news">
         <div class="journal-heading">
-          <h2 id="news">{% include glyph.html name="news" %}{% include duo.html en="Recent news" zh="近期动态" %}</h2>
+          <h2 id="news">{% include pixel-icon.html name="news" %}{% include duo.html en="Recent news" zh="近期动态" %}</h2>
           <a href="{{ '/news/' | relative_url }}">{% include duo.html en="All news" zh="全部动态" %}{% include glyph.html name="arrow" %}</a>
         </div>
         {% include updates.html limit=3 %}
@@ -22,7 +22,7 @@ layout: folio
 
       <section aria-labelledby="education">
         <div class="journal-heading">
-          <h2 id="education">{% include glyph.html name="cap" %}{% include duo.html en="Education" zh="教育背景" %}</h2>
+          <h2 id="education">{% include pixel-icon.html name="cap" %}{% include duo.html en="Education" zh="教育背景" %}</h2>
           <a href="{{ '/cv/' | relative_url }}">{% include duo.html en="Full CV" zh="完整简历" %}{% include glyph.html name="arrow" %}</a>
         </div>
         <ul class="study-history">
