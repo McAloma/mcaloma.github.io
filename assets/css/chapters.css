@@ -4,7 +4,6 @@
 .banner-news { --scale: 587.18%; --row: 21.579%; --focus: 70%; }
 .banner-blog_pages { --scale: 658.99%; --row: 41.699%; --focus: 71%; }
 .banner-teaching { --scale: 610.67%; --row: 60.966%; --focus: 64%; }
-.banner-experiences, .banner-404 { --focus: 72%; }
 .banner-cv { --scale: 627.4%; --row: 99.74%; --focus: 68%; }
 
 .page-width { width: min(91%, 1020px); margin-inline: auto; }
@@ -23,8 +22,9 @@
   image-rendering: pixelated;
   background: url("../../images/pixel/chapters.webp") var(--focus) var(--row) / auto var(--scale) no-repeat;
 }
-.banner-experiences::before, .banner-404::before {
-  background: url("../../images/pixel/experiences.webp") var(--focus) center / cover no-repeat;
+/* Keep the cat and satchel together at the same focal point on every screen. */
+.chapter-banner:is(.banner-experiences, .banner-404)::before {
+  background: url("../../images/pixel/experiences.webp?v=satchel") 74% center / cover no-repeat;
 }
 [data-theme="dark"] .chapter-banner::before { filter: brightness(.74) saturate(.92) hue-rotate(-9deg); }
 .chapter-banner .page-width {
@@ -216,12 +216,8 @@
   .chapter-banner::before { background-position-x: calc(var(--focus) - 1%); }
   .banner-cv .chapter-sign { max-width: 54%; }
 }
-/* Keep the cat clear of the sign and avoid cropping the satchel in half. */
-@media (min-width: 440px) and (max-width: 740px) {
-  .banner-experiences::before, .banner-404::before { background-position-x: 81%; }
-}
-@media (max-width: 439px) {
-  .banner-experiences::before, .banner-404::before { background-position-x: 68%; }
+@media (max-width: 360px) {
+  .banner-experiences .chapter-sign.back { font-size: 1rem; padding-inline: .6em; }
 }
 @media print {
   .chapter-banner { border: 0; background: none; box-shadow: none; }
