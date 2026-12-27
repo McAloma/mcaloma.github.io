@@ -43,8 +43,6 @@
 .topics button:focus-visible { outline: 2px solid #fff6bd; outline-offset: 0; }
 .inventory .topics { gap: 1px; }
 .inventory .topics button { padding-inline: .56rem; font-size: .825rem; min-height: 32px; }
-.topic-short, .inventory .topic-full { display: none; }
-.inventory .topic-short { display: inline; }
 @media (max-width: 1100px) {
   .inventory .topics { flex: 1 0 100%; }
   .inventory .topics button { flex: 1 1 auto; }
@@ -53,8 +51,6 @@
   .inventory .topics { flex: 0 1 auto; }
 }
 @media (max-width: 600px) {
-  .topic-full { display: none; }
-  .topic-short { display: inline; }
   .topics button { font-size: .79rem; padding-inline: .38rem; flex: 1 1 auto; }
   .topics { gap: 1px; }
 }
