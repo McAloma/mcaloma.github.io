@@ -16,7 +16,7 @@
       if (localStorage.getItem('mc-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="{{ '/assets/css/folio.css' | relative_url }}?v=chapters">
+  <link rel="stylesheet" href="{{ '/assets/css/folio.css' | relative_url }}?v=scholar">
   <link rel="stylesheet" href="{{ '/assets/css/adventure.css' | relative_url }}?v=chapters">
   <script defer src="{{ '/assets/js/folio.js' | relative_url }}"></script>
   {% if page.url == '/' or page.url == '/publications/' %}
@@ -88,6 +88,7 @@
     <span>© {{ site.time | date: '%Y' }} {% include duo.html en="Ri Su" zh="粟日" %}</span>
     <span class="location">{% include glyph.html name="pin" %}{% include duo.html en=site.author.location zh="中国广州" %}</span>
     <div>
+      {% if site.author.googlescholar %}<a href="{{ site.author.googlescholar | escape }}">Google Scholar</a>{% endif %}
       <a href="{{ site.author.researchgate }}">ResearchGate</a>
       <a href="{{ site.author.zhihu }}">{% include duo.html en="Zhihu" zh="知乎" %}</a>
       <a href="mailto:{{ site.author.email }}">{% include duo.html en="Email" zh="邮箱" %}</a>

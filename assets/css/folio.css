@@ -202,7 +202,8 @@ nav a[aria-current]::after {
 }
 .colophon > span { gap: .35rem; }
 .colophon .location .glyph { width: 1.05em; }
-.colophon > div { margin-left: auto; gap: 1.45rem; }
+.colophon > div { margin-left: auto; gap: 1.45rem; flex-wrap: wrap; }
+.colophon a { white-space: nowrap; }
 .up .glyph { transform: rotate(-90deg); }
 
 /* Interior pages */
@@ -274,7 +275,7 @@ nav a[aria-current]::after {
   .degrees li { grid-template-columns: 1fr; gap: .15rem; }
   .degrees strong + span, .degrees strong + span + span { grid-column: 1; }
   .colophon { gap: .8rem; font-size: .85rem; padding: 1.3rem 0; }
-  .colophon > div { margin: 0; width: 100%; }
+  .colophon > div { margin: 0; width: 100%; gap: .65rem clamp(.5rem, 3.3vw, 1.45rem); }
   .colophon .location, .colophon .up { margin-left: auto; }
   .prose { margin: 2.3rem 0 3rem; }
   .prose h1 { font-size: clamp(1.8rem, 7.65vw, 2.05rem); margin-bottom: 1.5rem; }
@@ -288,6 +289,7 @@ nav a[aria-current]::after {
   .chapter-head a { font-size: .81rem; }
 }
 @media (max-width: 380px) {
+  .colophon > div { gap: .55rem; font-size: .8rem; }
   nav { grid-template-columns: 1fr 1fr; }
   .tools { gap: 0; }
   .tools button { width: 34px; }
