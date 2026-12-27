@@ -21,14 +21,9 @@
       </section>
 
       <div class="theater">
-        <button type="button" id="art-style" hidden>
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 2h16v14H1Zm2 2v10h12V4Z" fill-rule="evenodd"/><path d="M5 6h2v2H5zm-1 7v-2h2V9h2v2h2V9h1V7h2v2h1v4Z"/></svg>
-          <span class="to-original">{% include duo.html en="Original art" zh="切换原画" %}</span>
-          <span class="to-pixel">{% include duo.html en="Pixel art" zh="切换像素画" %}</span>
-        </button>
         <div class="familiar">
           {% for item in site.data.gear %}
-            <img data-skin="{{ item.id }}" src="{{ item.id | append: '.webp' | prepend: '/images/pixel/' | relative_url }}" data-original="{{ item.id | append: '.webp' | prepend: '/images/shop/' | relative_url }}" alt="" {% if forloop.first %}fetchpriority="high"{% else %}fetchpriority="low" hidden{% endif %}>
+            <img data-skin="{{ item.id }}" src="{{ item.id | append: '.webp' | prepend: '/images/pixel/' | relative_url }}" alt="" {% if forloop.first %}fetchpriority="high"{% else %}fetchpriority="low" hidden{% endif %}>
           {% endfor %}
         </div>
         <canvas class="magic" aria-hidden="true"></canvas>
@@ -48,13 +43,12 @@
             {% include pixel-icon.html name="bag" %}
             {% include duo.html en="Paper Shop" zh="论文商店" %}
           </h2>
-          <span class="hint" hidden>{% include duo.html en="Select a paper to see it in action" zh="选择论文，查看方法演示" %}</span>
+          {% include topics.html %}
         </div>
-        <div class="items" role="group" aria-labelledby="shop-title">
+        <div class="items" data-filter="all" role="group" aria-labelledby="shop-title">
           {% for item in site.data.gear %}
-            <a class="item" data-item="{{ item.id }}" data-tier="{{ item.tier }}" href="{{ '/publications/' | relative_url }}#{{ item.anchor }}">
-              <span class="slot"><img src="{{ item.id | prepend: '/images/pixel/icon-' | append: '.webp' | relative_url }}" data-original="{{ item.id | prepend: '/images/shop/icon-' | append: '.webp' | relative_url }}" width="160" height="160" alt=""></span>
-              <span class="paper-name">{{ item.name }}</span>
+            <a class="item" data-item="{{ item.id }}" data-topics="{{ item.topics | join: ' ' }}" data-tier="{{ item.tier }}" href="{{ '/publications/' | relative_url }}#{{ item.anchor }}">
+              {% include paper-icon.html paper=item %}
               <span class="item-label">{% include duo.html en=item.title zh=item.title_zh %}</span>
             </a>
           {% endfor %}
@@ -73,8 +67,8 @@
                 <p>{% include duo.html en=item.summary zh=item.summary_zh %}</p>
                 <div class="links">
                   <a href="{{ item.url | relative_url }}">{% include duo.html en="Paper" zh="论文" %}{% include glyph.html name="arrow" %}</a>
-                  {% if item.project %}
-                    <a href="{{ item.project }}">{% if item.id == "scar" %}{% include duo.html en="Code" zh="代码" %}{% else %}{% include duo.html en="Project" zh="项目主页" %}{% endif %}{% include glyph.html name="arrow" %}</a>
+                  {% if item.project or item.code %}
+                    <a href="{{ item.project | default: item.code }}">{% if item.code %}{% include duo.html en="Code" zh="代码" %}{% else %}{% include duo.html en="Project" zh="项目主页" %}{% endif %}{% include glyph.html name="arrow" %}</a>
                   {% endif %}
                 </div>
               </article>

@@ -1,0 +1,16 @@
+<div class="topics" role="group" aria-labelledby="filter-label" hidden>
+  <span id="filter-label" class="sr-only">{% include duo.html en="Filter papers by topic" zh="按研究主题筛选论文" %}</span>
+  <button type="button" data-topic="all" aria-pressed="true">{% include duo.html en="All" zh="全部" %}</button>
+  <button type="button" data-topic="data" aria-pressed="false">
+    <span class="en" lang="en"><span class="topic-full">Data Management</span><span class="topic-short" title="Data Management">Data Mgmt</span></span>
+    <span class="zh" lang="zh-CN">数据管理</span>
+  </button>
+  <button type="button" data-topic="rec" aria-pressed="false">
+    <span class="en" lang="en"><span class="topic-full">Recommenders</span><span class="topic-short" title="Recommenders">RecSys</span></span>
+    <span class="zh" lang="zh-CN">推荐算法</span>
+  </button>
+  <button type="button" data-topic="imaging" aria-pressed="false">
+    <span class="en" lang="en"><span class="topic-full">Medical Imaging</span><span class="topic-short" title="Medical Imaging">Imaging</span></span>
+    <span class="zh" lang="zh-CN">医疗影像</span>
+  </button>
+</div>

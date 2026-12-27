@@ -13,35 +13,8 @@
   const skins = shop.querySelectorAll('[data-skin]');
   if (!fx || !diagram || !window.drawTechnique) return;
 
-  // The two art sets share the same paper IDs, but the equipment sits at
-  // slightly different points in each illustration.
-  const art = document.querySelector('#art-style');
-  const sprites = shop.querySelectorAll('img[data-original]');
-  for (const sprite of sprites) sprite.dataset.pixel = sprite.getAttribute('src');
-  function setArt(style) {
-    shop.dataset.art = style;
-    for (const sprite of sprites) {
-      if (sprite.getAttribute('src') !== sprite.dataset[style]) sprite.src = sprite.dataset[style];
-    }
-  }
-  let initialArt = 'pixel';
-  try { if (localStorage.getItem('mc-art') === 'original') initialArt = 'original'; } catch {}
-  setArt(initialArt);
-  art.hidden = false;
-  art.addEventListener('click', () => {
-    const style = shop.dataset.art === 'pixel' ? 'original' : 'pixel';
-    setArt(style);
-    try { localStorage.setItem('mc-art', style); } catch {}
-    measure();
-  });
-
-  // Focal points on the displayed artwork, including the two mirrored skins.
+  // Focal points on the pixel art, including the two mirrored skins.
   const origins = {
-    urica: [.26, .44], scar: [.21, .2], dephn: [.09, .69], phn: [.19, .62],
-    'mesic-3d': [.25, .49], mesic: [.27, .62], hires: [.08, .57], scarnet: [.3, .61],
-    fafcnn: [.48, .46], dadin: [.54, .102], omcnic: [.43, .75], 'pos-clasnet': [.24, .16]
-  };
-  const pixelOrigins = {
     urica: [.25, .42], scar: [.19, .16], dephn: [.07, .73], phn: [.18, .65],
     'mesic-3d': [.18, .49], mesic: [.22, .61], hires: [.083, .55], scarnet: [.3, .64],
     fafcnn: [.49, .46], dadin: [.52, .068], omcnic: [.42, .77], 'pos-clasnet': [.18, .1]
@@ -58,7 +31,7 @@
     magic.width = Math.round(rect.width * dpr);
     magic.height = Math.round(rect.height * dpr);
     fx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const [x, y] = (shop.dataset.art === 'pixel' ? pixelOrigins : origins)[current];
+    const [x, y] = origins[current];
     // Match object-fit: contain, aligned to the bottom center of the slot.
     const ratio = skin.naturalWidth / skin.naturalHeight || 1;
     const width = Math.min(actor.width, actor.height * ratio);
@@ -248,10 +221,10 @@
     measure();
     tick(start);
   }
-  function equip(item, reveal = true) {
+  function equip(item, reveal = true, updateLink = reveal) {
     current = item.dataset.item;
     // Keep the selected paper shareable without adding a history entry per click.
-    if (reveal && location.hash !== '#equip-' + current) {
+    if (updateLink && location.hash !== '#equip-' + current) {
       history.replaceState(history.state, '', '#equip-' + current);
     }
     shop.dataset.tier = item.dataset.tier;
@@ -264,7 +237,8 @@
   }
 
   // With scripting disabled the same icons are ordinary bibliography links.
-  for (const [index, item] of items.entries()) {
+  let visible = items;
+  for (const item of items) {
     item.setAttribute('role', 'button');
     item.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -282,15 +256,26 @@
       const delta = {ArrowDown: columns, ArrowUp: -columns, ArrowLeft: -1, ArrowRight: 1}[event.key];
       if (!delta) return;
       event.preventDefault();
-      items[(index + delta + items.length) % items.length].focus();
+      const index = visible.indexOf(item);
+      const next = index + delta;
+      // Wrap vertically within the same column, including a partial final row.
+      if (event.key === 'ArrowDown' && next >= visible.length) visible[index % columns].focus();
+      else if (event.key === 'ArrowUp' && next < 0) {
+        visible[index + columns * Math.floor((visible.length - 1 - index) / columns)].focus();
+      } else visible[(next + visible.length) % visible.length].focus();
     });
   }
   replay.addEventListener('click', () => cast(true));
   document.querySelector('#language').addEventListener('click', draw);
   reduced.addEventListener('change', () => cast(false));
-  shop.querySelector('.hint').hidden = replay.hidden = projection.hidden = false;
+  replay.hidden = projection.hidden = false;
+  shop.querySelector('.items').addEventListener('filterpapers', event => {
+    visible = event.detail;
+    if (!visible.some(item => item.dataset.item === current)) equip(visible[0], false, true);
+  });
   function fromLink() {
     const selected = items.find(item => location.hash === '#equip-' + item.dataset.item);
+    if (selected?.hidden) shop.querySelector('[data-topic="all"]').click();
     if (selected) equip(selected);
     else if (!current) equip(items[0], false);
   }

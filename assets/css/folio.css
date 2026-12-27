@@ -113,7 +113,7 @@ button:hover { background-color: var(--tint); color: var(--accent); }
 .mast { border-bottom: 1px solid var(--line); }
 .mast-row, .wordmark, nav, .tools, .contacts, .contacts a, .chapter-head,
 .chapter-head h2, .chapter-head a, .links, .links a, .back, .colophon,
-.colophon > *, .work-heading { display: flex; align-items: center; }
+.colophon > * { display: flex; align-items: center; }
 .mast-row { min-height: 82px; gap: clamp(1rem, 2.2vw, 2rem); }
 .wordmark { gap: .6rem; margin-right: auto; font-size: 1.55rem; font-weight: 660; }
 .wordmark:hover, nav a:hover { text-decoration: none; }
@@ -187,27 +187,6 @@ nav a[aria-current]::after {
   font-variant-numeric: tabular-nums;
   font-weight: 530;
 }
-.work {
-  display: grid;
-  grid-template-columns: 20% 1fr;
-  gap: 3.5%;
-  align-items: center;
-}
-.work + .work { margin-top: 1.5rem; padding-top: 1.45rem; border-top: 1px dashed var(--line); }
-.work img { width: 100%; }
-.work-heading { gap: 1rem; flex-wrap: wrap; }
-.work h3 { letter-spacing: -.015em; font-weight: 650; }
-.work h3 a { color: inherit; }
-.work h3 a:hover { color: var(--accent); }
-.venue {
-  color: var(--accent);
-  font-size: .8rem;
-  background: var(--tint);
-  border-radius: 4px;
-  font-weight: 650;
-  padding: .08rem .5rem;
-}
-.work p { margin-top: .55rem; max-width: 73ch; text-wrap: pretty; }
 .links { margin-top: .7rem; gap: 1.35rem; flex-wrap: wrap; font-size: .93rem; }
 .links a { gap: .18em; }
 .links .glyph { width: 1em; height: 1em; transform: rotate(-45deg); }
@@ -235,15 +214,7 @@ nav a[aria-current]::after {
 .prose ul li + li { margin-top: .75rem; }
 .prose li::marker { color: var(--accent); }
 .prose :is(.work, li):target { scroll-margin-top: 2rem; background: var(--tint); box-shadow: 0 0 0 .5rem var(--tint); }
-.prose .work img { margin: 0; }
-.prose .work-heading { gap: .45rem; }
-.prose .work h3 { font-size: 1.23rem; line-height: 1.35; }
-.prose .research { margin-bottom: 2rem; }
 .prose .updates li { grid-template-columns: 9rem 1fr; padding-bottom: 1.4rem; }
-.prose .bibliography ul { padding: 0; list-style: none; }
-.bibliography li { padding: 1.1rem 0; border-top: 1px dashed var(--line); }
-.bibliography li > strong:first-child { font-size: 1.08rem; }
-.prose .bibliography li + li { margin-top: 0; }
 .entry { border-top: 1px solid var(--line); padding: 1.5rem 0; }
 .entry.with-photo {
   display: grid;
@@ -300,11 +271,6 @@ nav a[aria-current]::after {
   .updates li::before { left: .32rem; }
   .updates li:not(:last-child)::after { left: .58rem; }
   .updates time { font-size: .85rem; }
-  .work { grid-template-columns: 26% 1fr; gap: 1rem; align-items: start; }
-  .work-heading { gap: .4rem .7rem; }
-  .work h3 { font-size: 1.3rem; }
-  .work p, .links { font-size: .93rem; }
-  .work-art { margin-top: .4rem; }
   .degrees li { grid-template-columns: 1fr; gap: .15rem; }
   .degrees strong + span, .degrees strong + span + span { grid-column: 1; }
   .colophon { gap: .8rem; font-size: .85rem; padding: 1.3rem 0; }
@@ -317,14 +283,9 @@ nav a[aria-current]::after {
 }
 @media (max-width: 540px) {
   .entry.with-photo { display: flex; flex-direction: column; gap: 1rem; align-items: stretch; }
-  .work { display: block; }
-  .work-art { width: 31%; float: right; margin: 0 0 .55rem .9rem; }
-  .work::after { content: ""; display: block; clear: both; }
   .chapter-head { flex-wrap: wrap; gap: .4rem; }
   .chapter-head h2 { font-size: 1.37rem; }
   .chapter-head a { font-size: .81rem; }
-  .prose .work-heading { display: block; }
-  .prose .work h3 { font-size: 1.1rem; margin-bottom: .5rem; }
 }
 @media (max-width: 380px) {
   nav { grid-template-columns: 1fr 1fr; }

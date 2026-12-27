@@ -7,6 +7,7 @@
 }
 
 :root {
+  --frame: min(92%, 1420px);
   --pixel: "Pixelify Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
   --paper: #fff5d9;
   --ink: #432638;
@@ -49,7 +50,7 @@
 }
 [hidden] { display: none !important; }
 .pixel-icon { width: 1.22em; height: 1.22em; flex-shrink: 0; }
-.mast-row, .counter, .colophon { width: min(1190px, 91%); margin-inline: auto; }
+.mast-row, .counter, .colophon { width: var(--frame); margin-inline: auto; }
 .mast {
   background: var(--wood);
   color: #fff4dc;
@@ -91,19 +92,22 @@ nav a[aria-current]::after { display: none; }
 .tools button:active, nav a[aria-current]:active { translate: 0 2px; }
 .mast :focus-visible { outline-color: #ffdc84; }
 .prose > h1 { font-size: clamp(2rem, 4.2vw, 3.3rem); }
-.prose .work h3, .prose .entry h2 { font-family: var(--sans); letter-spacing: -.025em; }
-.prose .venue { border-radius: 0; }
+.prose .entry h2 { font-family: var(--sans); letter-spacing: -.025em; }
 .prose .entry-photo img, .group-photo img { box-shadow: 0 0 0 2px var(--line); border-radius: 1px; }
 .colophon { border-top: 2px dashed var(--line); }
 
+@media (max-width: 1260px) {
+  :root { --frame: 94%; }
+}
 @media (max-width: 1100px) {
-  .mast-row { width: 94%; gap: 1rem; }
+  .mast-row { gap: 1rem; }
   .wordmark { font-size: 1.64rem; }
   nav a { padding-inline: .08rem; font-size: .88rem; }
   nav { gap: 1.15vw; }
 }
 @media (max-width: 910px) {
-  .mast-row { width: 91%; min-height: 59px; gap: 0; }
+  :root { --frame: min(93%, 660px); }
+  .mast-row { min-height: 59px; gap: 0; }
   .mast-row:has(nav.open) { padding-top: 10px; }
   .tools { gap: 6px; }
   .tools button { width: 36px; height: 34px; }

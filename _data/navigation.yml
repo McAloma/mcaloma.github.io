@@ -1,19 +1,25 @@
 main:
   - title: Publications
+    icon: book
     title_zh: 论文
     url: /publications/
   - title: News
+    icon: news
     title_zh: 动态
     url: /news/
   - title: Blog
+    icon: quill
     title_zh: 博客
     url: /blog_pages/
   - title: Teaching
+    icon: cap
     title_zh: 教学
     url: /teaching/
   - title: Experiences
+    icon: map
     title_zh: 经历
     url: /experiences/
   - title: CV
+    icon: scroll
     title_zh: 简历
     url: /cv/

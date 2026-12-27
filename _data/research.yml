@@ -1,23 +1,83 @@
-- name: URICA
-  title: A Uniformity Region Affine Identifier Capture Algorithm for Arbitrary Region Retrieval in Pathology Images
+# In citation order. The id joins each record to its Paper Shop entry.
+- id: urica
+  group: selected
+  title: "URICA: A Uniformity Region Affine Identifier Capture Algorithm for Arbitrary Region Retrieval in Pathology Images"
   authors: "**Ri Su**, Zhao Chen, Caleb Chen Cao, and Lei Chen"
-  venue: CVPR 2026 · Highlight
-  pages: 32777–32786
-  image: urica.webp
-  summary: Given a region of any shape on a pathology slide, URICA finds similar tissue structures on other slides, even at different rotations and scales.
-  summary_zh: 给定病理切片中任意形状的区域，URICA 能跨切片检索相似的组织结构，适应旋转和尺度变化。
-  project: https://mcaloma.github.io/URICA_page/
-  paper: https://mcaloma.github.io/URICA_page/static/pdfs/URICA_CVPR.pdf
+  citation: CVPR 2026 · Highlight, pp. 32777–32786
   code: https://github.com/HKUSTMDI/URICA-CVPR26
   poster: https://mcaloma.github.io/URICA_page/static/pdfs/URICA_CVPR_Poster.pdf
   supplement: https://mcaloma.github.io/URICA_page/static/pdfs/URICA_CVPR_Appendix.pdf
 
-- name: SCAR
-  title: A Characterization Scheme for Multi-Modal Dataset
+- id: scar
+  group: selected
+  title: "SCAR: A Characterization Scheme for Multi-Modal Dataset"
   authors: "**Ri Su**, Zhao Chen, Caleb Chen Cao, Nan Tang, and Lei Chen"
-  venue: arXiv 2025
-  image: scar.webp
-  summary: SCAR measures the scale, coverage, authenticity, and richness of multimodal datasets.
-  summary_zh: SCAR 从规模、覆盖度、真实性和丰富度四个维度刻画多模态数据集。
-  preprint: https://arxiv.org/abs/2508.19659
-  code: https://github.com/McAloma/SCAR
+  citation: arXiv 2025
+
+- id: dephn
+  group: selected
+  title: "DEPHN: Different Expression Parallel Heterogeneous Network using virtual gradient optimization for Multi-task Learning"
+  authors: 'Kong M, **Su R\***, Zhao S, Hou M.'
+  citation: International Joint Conference on Neural Networks (IJCNN), 2023, pp. 1–8.
+  publisher: https://ieeexplore.ieee.org/abstract/document/10191469
+
+- id: phn
+  group: selected
+  title: "PHN: Parallel heterogeneous network with soft gating for CTR prediction"
+  authors: '**Su R**, Hounye A H, Hou M, Cao C\*.'
+  citation: CAAI International Conference on Artificial Intelligence, 2022, pp. 413–424.
+  publisher: https://link.springer.com/chapter/10.1007/978-3-031-20500-2_34
+
+- id: mesic-3d
+  group: selected
+  title: "Application of high resolution computed tomography image assisted classification model of middle ear diseases based on 3D-convolutional neural network"
+  authors: '**Su R**, Song J, Wang Z, Mao S, Mao Y, Wu X, Hou M\*.'
+  citation: Journal of Central South University, Medical Sciences, 2022, 47(8), pp. 1037–1048.
+  publisher: https://europepmc.org/article/med/36097771
+
+- id: mesic
+  group: selected
+  title: "Structure-aware deep learning for chronic middle ear disease"
+  authors: 'Wang Z, Song J, **Su R**, Hou M, Qi M, Zhang J, Wu X\*.'
+  citation: Expert Systems with Applications, 2022, 194, 116519.
+  publisher: https://www.sciencedirect.com/science/article/pii/S0957417422000203
+
+- id: hires
+  group: other
+  title: "HIRES: A hierarchical retrieval framework for flexible whole slide image navigation"
+  authors: 'Si Y, Zhang X, Chen Z, **Su R**, Zheng L, Cao C C, Chen L, Yin J.'
+  citation: Expert Systems with Applications, 2026, 327, 132867.
+
+- id: scarnet
+  group: other
+  title: "SCARNet: using convolution neural network to predict time series with time-varying variance"
+  authors: 'Zhao S, Kong M, Li R, Hounye A H, **Su R**, Hou M, Cao C.'
+  citation: Multimedia Tools and Applications, 2025, 84(11), pp. 9809–9835.
+
+- id: dadin
+  group: other
+  title: "DADIN: Domain Adversarial Deep Interest Network for cross domain recommender systems"
+  authors: 'Kong M, Hou M, Zhao S, Liu F, **Su R**, Chen Y\*.'
+  citation: Expert Systems with Applications, 2024, 243, 122880.
+  preprint: https://arxiv.org/abs/2305.12058
+  code: https://github.com/KongMLin/C2DR
+
+- id: fafcnn
+  group: other
+  title: "FaFCNN: A General Disease Classification Framework Based on Feature Fusion Neural Networks"
+  authors: 'Kong M, Zhao S, Cheng J, Li X, **Su R**, Hou M, Cao C\*.'
+  citation: IEEE International Conference on Systems, Man, and Cybernetics (SMC), 2023, pp. 240–246.
+  preprint: https://arxiv.org/abs/2307.12518
+
+- id: omcnic
+  group: other
+  title: "Structure-constrained deep feature fusion for chronic otitis media and cholesteatoma identification"
+  authors: 'Cao C, Song J, **Su R**, Wu X, Wang Z, Hou M\*.'
+  citation: Multimedia Tools and Applications, 2023, 82(29), pp. 45869–45889.
+  publisher: https://doi.org/10.1007/s11042-023-15425-7
+
+- id: pos-clasnet
+  group: other
+  title: "Deep Learned Esophageal Contraction Vigor Classification on High-resolution Manometry Images"
+  authors: 'He F, Dai Y, Li Z, **Su R**, Cao C, Wang J, Dai L, Hou M\*, Wang Z.'
+  citation: Journal of Electronics & Information Technology (CN), 2022, 44(1), pp. 78–88.

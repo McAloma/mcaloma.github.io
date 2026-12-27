@@ -16,14 +16,20 @@
       if (localStorage.getItem('mc-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="{{ '/assets/css/folio.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/adventure.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/folio.css' | relative_url }}?v=chapters">
+  <link rel="stylesheet" href="{{ '/assets/css/adventure.css' | relative_url }}?v=chapters">
   <script defer src="{{ '/assets/js/folio.js' | relative_url }}"></script>
+  {% if page.url == '/' or page.url == '/publications/' %}
+    <link rel="stylesheet" href="{{ '/assets/css/papers.css' | relative_url }}">
+    <script defer src="{{ '/assets/js/topics.js' | relative_url }}"></script>
+  {% endif %}
   {% if page.url == '/' %}
-    <link rel="stylesheet" href="{{ '/assets/css/workshop.css' | relative_url }}?v=pixel">
-    <link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}?v=pixel">
+    <link rel="stylesheet" href="{{ '/assets/css/workshop.css' | relative_url }}?v=topics">
+    <link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}?v=topics">
     <script defer src="{{ '/assets/js/techniques.js' | relative_url }}"></script>
-    <script defer src="{{ '/assets/js/workshop.js' | relative_url }}?v=pixel"></script>
+    <script defer src="{{ '/assets/js/workshop.js' | relative_url }}?v=topics"></script>
+  {% else %}
+    <link rel="stylesheet" href="{{ '/assets/css/chapters.css' | relative_url }}">
   {% endif %}
 </head>
 <body id="top">
@@ -53,16 +59,27 @@
       </div>
     </div>
   </header>
-  <main{% unless page.url == '/' %} class="wrap"{% endunless %} id="main" tabindex="-1">
+  <main id="main" tabindex="-1">
     {% if page.url == '/' %}
       {{ content }}
     {% else %}
-      <article class="prose">
-        {% if page.collection %}
-          {% assign parent = site.data.navigation.main | where_exp: 'item', 'item.url contains page.collection' | first %}
-          <a class="back" href="{{ parent.url | relative_url }}">{% include glyph.html name="arrow" %}{% include duo.html en=parent.title zh=parent.title_zh %}</a>
-        {% endif %}
-        <h1>{% include duo.html en=page.title zh=page.title_zh %}</h1>
+      {% assign chapter = page.url | split: '/' | slice: 1 | first %}
+      {% assign section = site.data.navigation.main | where_exp: 'item', 'item.url contains chapter' | first %}
+      <div class="chapter-banner banner-{{ chapter | split: '.' | first }}">
+        <div class="page-width">
+          {% if page.collection %}
+            <a class="chapter-sign back" href="{{ section.url | relative_url }}">{% include glyph.html name="arrow" %}{% include duo.html en=section.title zh=section.title_zh %}</a>
+          {% else %}
+            <h1 class="chapter-sign">
+              {% assign symbol = section.icon | default: "map" %}
+              {% include pixel-icon.html name=symbol %}
+              {% include duo.html en=page.title zh=page.title_zh %}
+            </h1>
+          {% endif %}
+        </div>
+      </div>
+      <article class="prose page-width chapter-{{ chapter | split: '.' | first }}{% if page.collection %} chapter-detail{% endif %}">
+        {% if page.collection %}<h1>{% include duo.html en=page.title zh=page.title_zh %}</h1>{% endif %}
         {{ content }}
       </article>
     {% endif %}

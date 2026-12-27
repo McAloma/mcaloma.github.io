@@ -5,6 +5,8 @@
       <a class="entry-photo" href="{{ item.url | relative_url }}" tabindex="-1" aria-hidden="true">
         <img src="{{ item.thumbnail | prepend: '/images/' | relative_url }}" width="672" height="448" alt="">
       </a>
+    {% else %}
+      {% include pixel-icon.html name="book" %}
     {% endif %}
     <div>
       <div class="period">{% include duo.html en=item.period zh=item.period_zh %}</div>

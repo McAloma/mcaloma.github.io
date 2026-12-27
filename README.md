@@ -6,7 +6,9 @@
 
 - Edit the two introductions in `_pages/about.md` and the contact details in `_config.yml`.
 - Add news in reverse chronological order to `_data/news.yml`. The homepage displays the first three items. Use a quoted YYYY-MM month and an optional day.
-- Edit featured papers, project links and illustrations in `_data/research.yml`. The homepage and Publications share these entries. Other publications are in `_pages/publications.md`.
+- Each paper has one entry in `_data/gear.yml` (short titles, bilingual overview, links, `tier`, topics, and permanent citation anchor) and a matching `id` in `_data/research.yml` (full citation, author list, group, and extra resources). The file order controls the shop and bibliography respectively.
+- Use `data`, `rec`, and `imaging` for the topic filters. Multiple topics are allowed. An empty list keeps a paper in All only. The same filters apply on the homepage and Publications.
+- Store each paper’s pixel art in `images/pixel/<id>.webp` and `images/pixel/icon-<id>.webp`. Keep the demo in `assets/js/techniques.js` and its origin in `assets/js/workshop.js`. Each icon in Publications links back to `/#equip-<id>`.
 - Edit the navigation in `_data/navigation.yml`. The main sections use `_layouts/folio.html` and the homepage adds `_layouts/home.html`. The styles, language switch, night mode and menu are in `assets/css/folio.css` and `assets/js/folio.js`.
 
 ## Local preview
