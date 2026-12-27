@@ -1,0 +1,147 @@
+/* The home page continues below the shop as two aligned chronologies. */
+.journal-inner {
+  --brass: #e5bd78;
+  --rule: rgb(229 189 120 / 32%);
+  width: min(1160px, 91%);
+  padding-block: 1.1rem clamp(2.4rem, 5.5vw, 4.6rem);
+}
+.journal-index,
+.journal-index a,
+.journal-heading,
+.journal-heading h2,
+.journal-heading a {
+  display: flex;
+  align-items: center;
+}
+.journal-index {
+  justify-content: center;
+  gap: 1.25rem;
+  margin-bottom: clamp(1.7rem, 3.3vw, 3rem);
+}
+.journal-index::before,
+.journal-index::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, var(--rule) 75%, var(--brass));
+}
+.journal-index::after { transform: rotate(180deg); }
+.journal-index a,
+.journal-heading a {
+  gap: .45rem;
+  min-height: 44px;
+  color: var(--brass);
+  font-size: .92rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.journal-index a { gap: .7rem; font-size: 1rem; }
+.journal a:hover { color: var(--ink); }
+.journal a .glyph:last-child { width: 1.1em; }
+.journal a:hover .glyph:last-child { transform: translateX(3px); }
+.journal-columns {
+  --entry-gap: 1.45rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 6%;
+  row-gap: var(--entry-gap);
+}
+.journal-heading {
+  justify-content: space-between;
+  gap: .5rem;
+  padding-bottom: .7rem;
+  border-bottom: 1px solid var(--rule);
+}
+.journal-heading h2 {
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  font-weight: 560;
+  letter-spacing: -.02em;
+  gap: .55rem;
+}
+.journal-heading h2 .glyph {
+  color: var(--brass);
+  stroke-width: 1.6;
+  width: 1em;
+  height: 1em;
+}
+.journal-columns section,
+.journal-columns :is(ol, ul) {
+  display: grid;
+  gap: var(--entry-gap);
+  align-content: start;
+  padding: 0;
+  list-style: none;
+}
+/* Shared rows keep the dates aligned as the language and line lengths change. */
+@supports (grid-template-rows: subgrid) {
+  .journal-columns section { grid-row: span 4; grid-template-rows: subgrid; }
+  .journal-columns :is(ol, ul) { grid-row: span 3; grid-template-rows: subgrid; }
+}
+.journal-columns li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.15rem 1fr;
+  align-content: start;
+  gap: .5rem;
+  padding: 0 0 0 1.55rem;
+  font-size: .985rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.journal .updates li { grid-template-columns: 5.25rem 1fr; }
+.journal-columns li::before {
+  content: "";
+  position: absolute;
+  top: .54rem;
+  left: .34rem;
+  width: .43rem;
+  height: .43rem;
+  border: 1px solid var(--brass);
+  border-radius: 0;
+  transform: rotate(45deg);
+  background: transparent;
+}
+.journal-columns li:first-child::before { background: var(--brass); }
+.journal .updates li:not(:last-child)::after,
+.study-history li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: 1.28rem auto calc(-.23rem - var(--entry-gap)) .55rem;
+  border-left: 1px solid var(--rule);
+}
+.journal .updates time,
+.study-history .years {
+  color: var(--muted);
+  font-size: .87rem;
+  line-height: 1.54rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.study-history li > div { color: var(--muted); font-size: .94rem; }
+.study-history strong {
+  display: block;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 630;
+  text-wrap: balance;
+}
+@media (max-width: 940px) {
+  .journal-columns li,
+  .journal .updates li { grid-template-columns: 1fr; gap: .15rem; }
+}
+@media (max-width: 740px) {
+  .journal-columns { --entry-gap: 1.1rem; grid-template-columns: 1fr; row-gap: 2rem; }
+  .journal-columns section,
+  .journal-columns :is(ol, ul) { grid-row: auto; grid-template-rows: auto; }
+  .journal-heading { padding-bottom: .35rem; }
+  .journal-index { gap: .85rem; margin-bottom: 1.15rem; }
+  .journal-heading a { font-size: .86rem; }
+}
+@media (min-width: 520px) and (max-width: 740px) {
+  .journal-columns li,
+  .journal .updates li { grid-template-columns: 6.75rem 1fr; }
+}
+@media print {
+  .journal-inner { --brass: #333; --rule: #aaa; }
+  .journal-index { display: none; }
+}

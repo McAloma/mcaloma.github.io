@@ -3,34 +3,54 @@ layout: folio
 ---
 {% include workshop.html %}
 
-<div class="wrap">
-  <section class="chapter" aria-labelledby="news">
-    <div class="chapter-head">
-      <h2 id="news">{% include glyph.html name="news" %}{% include duo.html en="Recent news" zh="近期动态" %}</h2>
-      <a href="{{ '/news/' | relative_url }}">{% include duo.html en="All news" zh="全部动态" %}{% include glyph.html name="arrow" %}</a>
+<div class="journal">
+  <div class="wrap journal-inner">
+    <div class="journal-index" id="selected-research">
+      <a href="{{ '/publications/' | relative_url }}">
+        {% include glyph.html name="book" %}{% include duo.html en="All publications" zh="全部论文" %}{% include glyph.html name="arrow" %}
+      </a>
     </div>
-    {% include updates.html limit=3 %}
-  </section>
 
-  <section class="chapter" aria-labelledby="selected-research">
-    <div class="chapter-head">
-      <h2 id="selected-research">{% include glyph.html name="book" %}{% include duo.html en="Selected research" zh="精选研究" %}</h2>
-      <a href="{{ '/publications/' | relative_url }}">{% include duo.html en="All publications" zh="全部论文" %}{% include glyph.html name="arrow" %}</a>
-    </div>
-    {% include research.html %}
-  </section>
+    <div class="journal-columns">
+      <section aria-labelledby="news">
+        <div class="journal-heading">
+          <h2 id="news">{% include glyph.html name="news" %}{% include duo.html en="Recent news" zh="近期动态" %}</h2>
+          <a href="{{ '/news/' | relative_url }}">{% include duo.html en="All news" zh="全部动态" %}{% include glyph.html name="arrow" %}</a>
+        </div>
+        {% include updates.html limit=3 %}
+      </section>
 
-  <section class="chapter" aria-labelledby="education">
-    <div class="chapter-head">
-      <h2 id="education">{% include glyph.html name="cap" %}{% include duo.html en="Education" zh="教育背景" %}</h2>
-      <a href="{{ '/cv/' | relative_url }}">{% include duo.html en="Full CV" zh="完整简历" %}{% include glyph.html name="arrow" %}</a>
+      <section aria-labelledby="education">
+        <div class="journal-heading">
+          <h2 id="education">{% include glyph.html name="cap" %}{% include duo.html en="Education" zh="教育背景" %}</h2>
+          <a href="{{ '/cv/' | relative_url }}">{% include duo.html en="Full CV" zh="完整简历" %}{% include glyph.html name="arrow" %}</a>
+        </div>
+        <ul class="study-history">
+          <li>
+            <span class="years">{% include duo.html en="2024–Present" zh="2024 年至今" %}</span>
+            <div>
+              <strong>{% include duo.html en="The Hong Kong University of Science and Technology (Guangzhou)" zh="香港科技大学（广州）" %}</strong>
+              {% include duo.html en="PhD student in Data Science and Analytics" zh="数据科学与分析博士在读" %}
+            </div>
+          </li>
+          <li>
+            <span class="years">2020–2023</span>
+            <div>
+              <strong>{% include duo.html en="Central South University" zh="中南大学" %}</strong>
+              {% include duo.html en="M.S. in Statistics" zh="统计学硕士" %}
+            </div>
+          </li>
+          <li>
+            <span class="years">2015–2019</span>
+            <div>
+              <strong>{% include duo.html en="Taiyuan University of Technology" zh="太原理工大学" %}</strong>
+              {% include duo.html en="B.S. in Applied Mathematics" zh="应用数学学士" %}
+            </div>
+          </li>
+        </ul>
+      </section>
     </div>
-    <ul class="degrees">
-      <li><span>2024 – {% include duo.html en="Present" zh="至今" %}</span><strong>{% include duo.html en="Hong Kong University of Science and Technology (Guangzhou)" zh="香港科技大学（广州）" %}</strong>{% include duo.html en="PhD student" zh="博士在读" %}</li>
-      <li><span>2020 – 2023</span><strong>{% include duo.html en="Central South University" zh="中南大学" %}</strong>{% include duo.html en="M.S. in Statistics" zh="统计学硕士" %}</li>
-      <li><span>2015 – 2019</span><strong>{% include duo.html en="Taiyuan University of Technology" zh="太原理工大学" %}</strong>{% include duo.html en="B.S. in Applied Mathematics" zh="应用数学学士" %}</li>
-    </ul>
-  </section>
+  </div>
 </div>
 <dialog id="portrait" aria-labelledby="portrait-caption">
   <form method="dialog"><button autofocus>{% include glyph.html name="close" %}<span class="sr-only">{% include duo.html en="Close" zh="关闭" %}</span></button></form>
