@@ -173,8 +173,18 @@
 .chapter-detail > img, .chapter-detail .group-photo img { border: 4px solid var(--shine); box-shadow: 0 0 0 2px var(--line); }
 .chapter-detail li::marker, .chapter-cv li::marker { color: var(--accent); }
 .chapter-detail ul, .chapter-cv ul { list-style-type: square; }
+.teaching-term {
+  margin-top: 1.35rem;
+  padding: .7rem 1rem;
+  border-left: 4px solid var(--line);
+  scroll-margin-top: 1.5rem;
+}
+.teaching-term:target { background: var(--tint); border-color: var(--accent); }
+.prose .teaching-term h2 { margin: 0 0 .3rem; font-size: 1.38rem; }
+.teaching-term .glyph { display: inline; width: 1em; height: 1em; vertical-align: middle; transform: rotate(-45deg); }
 .chapter-cv > div > h2:first-child, .chapter-blog_pages > div > h2:first-child { margin-top: 0; }
 .chapter-cv ul strong { font-variant-numeric: tabular-nums; }
+.chapter-cv .zh a[href*="/teaching/"] { white-space: nowrap; }
 
 @media (max-width: 740px) {
   .chapter-banner .page-width { min-height: 99px; }
