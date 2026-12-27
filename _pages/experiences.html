@@ -1,13 +1,7 @@
 ---
-layout: archive
-title: "Experiences"
+layout: folio
+title: Experiences
+title_zh: 经历
 permalink: /experiences/
-author_profile: true
 ---
-
-{% include base_path %}
-
-
-{% for post in site.experiences %}
-  {% include archive-single.html %}
-{% endfor %}
+{% include entries.html items=site.experiences %}

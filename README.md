@@ -1,6 +1,27 @@
-### Introduction
+# Ri Su · McAloma
 
-This is a personal webside for McAloma. please check website by [McAloma](https://mcaloma.github.io)
+[Personal homepage](https://mcaloma.github.io/) built with Jekyll.
+
+## Updating the homepage
+
+- Edit the two introductions in `_pages/about.md` and the contact details in `_config.yml`.
+- Add news in reverse chronological order to `_data/news.yml`. The homepage displays the first three items. Use a quoted YYYY-MM month and an optional day.
+- Edit featured papers, project links and illustrations in `_data/research.yml`. The homepage and Publications share these entries. Other publications are in `_pages/publications.md`.
+- Edit the navigation in `_data/navigation.yml`. The main sections use `_layouts/folio.html` and the homepage adds `_layouts/home.html`. The styles, language switch, night mode and menu are in `assets/css/folio.css` and `assets/js/folio.js`.
+
+## Local preview
+
+Tested with Ruby 3.3 and Bundler 2.5. From the repository root, run
+
+```sh
+bundle config set --local path vendor/bundle
+bundle install
+bundle exec jekyll serve --config _config.yml,_config.dev.yml --host 127.0.0.1
+```
+
+Open [the preview](http://localhost:4000/). Restart the server after editing a configuration file. For a static build, run `bundle exec jekyll build`.
+
+## Template credits
 
 (The template is from academicpages. Check the related information below.)
 
@@ -9,8 +30,6 @@ This is a personal webside for McAloma. please check website by [McAloma](https:
 A Github Pages template for academic websites. This was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License. See LICENSE.md.
 
 I think I've got things running smoothly and fixed some major bugs, but feel free to file issues or make pull requests if you want to improve the generic template / theme.
-
-### Note: if you are using this repo and now get a notification about a security vulnerability, delete the Gemfile.lock file. 
 
 # Instructions
 
@@ -23,14 +42,6 @@ I think I've got things running smoothly and fixed some major bugs, but feel fre
 1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
 
 See more info at https://academicpages.github.io/
-
-## To run locally (not on GitHub Pages, to serve on your own computer)
-
-1. Clone the repository and made updates as detailed above
-1. Make sure you have ruby-dev, bundler, and nodejs installed: `sudo apt install ruby-dev ruby-bundler nodejs`
-1. Run `bundle clean` to clean up the directory (no need to run `--force`)
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-1. Run `bundle exec jekyll liveserve` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
 
 # Changelog -- bugfixes and enhancements
 

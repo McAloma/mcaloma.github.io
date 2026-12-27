@@ -1,0 +1,24 @@
+# Newest first. The homepage shows the first three entries.
+- month: "2026-09" # BioASQ workshop and awards
+  en: "Our team USTGZ-MDI ranked **first in snippet retrieval** (F-measure) at [BioASQ 2026](https://bioasq.org/participate/fourteenth-challenge-winners), Task 14b, Phase A, Batch 4."
+  zh: "我们团队 USTGZ-MDI 在 [BioASQ 2026](https://bioasq.org/participate/fourteenth-challenge-winners) 的 Task 14b（Phase A，Batch 4）中取得**片段检索第一名**（F-measure）。"
+- month: "2026-02"
+  day: 21
+  en: "Our paper [URICA](https://mcaloma.github.io/URICA_page/) was accepted to **CVPR 2026**."
+  zh: "我们的论文 [URICA](https://mcaloma.github.io/URICA_page/) 被 **CVPR 2026** 接收。"
+- month: "2025-08"
+  day: 31
+  en: "Our preprint [SCAR](https://arxiv.org/abs/2508.19659) is now available on arXiv."
+  zh: "我们的预印本 [SCAR](https://arxiv.org/abs/2508.19659) 已在 arXiv 上线。"
+- month: "2024-07"
+  day: 4
+  en: "I received an offer to start my PhD at HKUST(GZ) in fall 2024."
+  zh: "我收到了香港科技大学（广州）的博士录取通知，将于 2024 年秋季入学。"
+- month: "2023-08"
+  day: 12
+  en: "I’ll join HKUST(GZ) as a research assistant in September."
+  zh: "我将于 9 月加入香港科技大学（广州），担任研究助理。"
+- month: "2023-06"
+  day: 20
+  en: "I graduated from Central South University with an M.S. in statistics."
+  zh: "我从中南大学毕业，获得统计学硕士学位。"

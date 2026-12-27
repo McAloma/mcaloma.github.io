@@ -1,35 +1,74 @@
 ---
-layout: archive
+layout: folio
 title: "Curriculum Vitae"
+title_zh: "个人简历"
 permalink: /cv/
-author_profile: true
 redirect_from:
   - /resume
 ---
 
-{% include base_path %}
+<div class="en" lang="en" markdown="1">
 
-### 1. Education
+## Education
 
-* M.S. of Statistics in Central South University, 2020-2023
-* B.S. of Applied Mathematics in TaiYuan University of Technolgy, 2015-2019
-* PhD of Data Science and Analysis in Hong Kong University of Science and Technology (GuangZhou), 2024-
+* **2024–present** · [PhD student in Data Science and Analytics]({{ '/experiences/phd-hkust-gz/' | relative_url }}), The Hong Kong University of Science and Technology (Guangzhou)
+* **2020–2023** · M.S. in Statistics, Central South University
+* **2015–2019** · B.S. in Applied Mathematics, Taiyuan University of Technology
 
-### 2. Work experience
-* Research Assisitent - Hong Kong University of Science and Technology (GuangZhou), 2023.09-2024.08
-* Control Software Engineer - Sany Heavy Industry (Crane), 2023.07-2023.08
-* Data Mining (Intern) - Bank of Hunan (Fintech Department), 2022.03-2022.09
+## Work experience
 
-### 3. Awards
-* (2022.09) National Scholarship (Postgraduates), Awarded by Ministry of Education of the People's Republic of China.
-* (2023.03) Outstanding graduate of Central South University (Postgraduate).
-* (2022.10) Outstanding Student in School of Mathematics and Statistics, Central South University.
-* (2021.12) 2021 Chian Mathematical Modeling Contest (Postgraduates) National third prize (40%).
-* (2016.05) One-Star volunteer, Awarded by China Foundation for Rural Development.
-* (2015.09) TYUT freshmen military training outstanding model.
-  
-### 4. Knowledge & Skills
-* Theoretical basis: Advanced algebra & mathematical statistics, Stochastic process; DL & ML knowleage；
-* Programming skills: Python (PyTorch, Pandas, plt, etc.), SQL (understanding), C++ (beginners), LaTex (proficient);
-* Deep learning: classic CTR model & MTL model, classic CNN model, tree structure machine learning model, etc.
-* Language skills: CET-6(pass), IELTS(6.5--Reading:7.5, Speaking:6.5);
+* **Spring 2025 and Fall 2025** · Teaching Assistant, [PLED 5001 · Communicating Research in English]({{ '/teaching/pled-5001/' | relative_url }}), HKUST(GZ)
+* **Sep 2023–Aug 2024** · Research Assistant, The Hong Kong University of Science and Technology (Guangzhou)
+* **Jul–Aug 2023** · Control Software Engineer, Sany Heavy Industry (Cranes)
+* **Mar–Sep 2022** · Data Mining Intern, Fintech Department, Bank of Hunan
+
+## Awards
+
+* **Mar 2023** · Outstanding Graduate, Central South University (postgraduate)
+* **Oct 2022** · Outstanding Student, School of Mathematics and Statistics, Central South University
+* **Sep 2022** · National Scholarship for Postgraduates, Ministry of Education of the People's Republic of China
+* **Dec 2021** · National third prize (40%), 2021 China Graduate Mathematical Modeling Contest
+* **May 2016** · One-Star Volunteer, China Foundation for Rural Development
+* **Sep 2015** · Outstanding Cadet in First-Year Military Training, Taiyuan University of Technology
+
+## Knowledge and skills
+
+* **Foundations** · Advanced algebra, mathematical statistics, stochastic processes, machine learning and deep learning
+* **Programming and tools** · Python (PyTorch, pandas, Matplotlib), basic SQL, beginner C++ and proficiency in LaTeX
+* **Models** · Click-through rate prediction, multi-task learning, convolutional neural networks and tree-based models
+* **English** · CET-6 passed, IELTS 6.5 overall (Reading 7.5, Speaking 6.5)
+
+</div>
+
+<div class="zh" lang="zh-CN" markdown="1">
+
+## 教育背景
+
+* **2024 年至今** · [香港科技大学（广州），数据科学与分析，在读博士]({{ '/experiences/phd-hkust-gz/' | relative_url }})
+* **2020–2023 年** · 中南大学，统计学，理学硕士
+* **2015–2019 年** · 太原理工大学，应用数学，理学学士
+
+## 工作经历
+
+* **2025 年春季和秋季** · 香港科技大学（广州），[PLED 5001 科研英语交流]({{ '/teaching/pled-5001/' | relative_url }})课程助教
+* **2023 年 9 月至 2024 年 8 月** · 香港科技大学（广州），研究助理
+* **2023 年 7 月至 8 月** · 三一重工（起重机），控制软件工程师
+* **2022 年 3 月至 9 月** · 湖南银行金融科技部，数据挖掘实习生
+
+## 获奖经历
+
+* **2023 年 3 月** · 中南大学优秀毕业生（研究生）
+* **2022 年 10 月** · 中南大学数学与统计学院优秀学生
+* **2022 年 9 月** · 教育部研究生国家奖学金
+* **2021 年 12 月** · 2021 年中国研究生数学建模竞赛全国三等奖（40%）
+* **2016 年 5 月** · 中国乡村发展基金会一星级志愿者
+* **2015 年 9 月** · 太原理工大学新生军训优秀标兵
+
+## 知识与技能
+
+* **理论基础** · 高等代数、数理统计、随机过程、机器学习与深度学习
+* **编程与工具** · 使用 Python（PyTorch、pandas、Matplotlib），了解 SQL，初学 C++，熟练使用 LaTeX
+* **模型** · 点击率预测、多任务学习、卷积神经网络与树模型
+* **英语** · 通过大学英语六级，雅思总分 6.5（阅读 7.5，口语 6.5）
+
+</div>

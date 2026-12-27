@@ -1,0 +1,75 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <link rel="icon" href="{{ '/images/mcaloma.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/fonts/source-serif-4.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/dm-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Read preferences before first paint. English and light mode also work without scripts.
+    try {
+      if (localStorage.getItem('mc-language') === 'zh-CN') document.documentElement.lang = 'zh-CN';
+      if (localStorage.getItem('mc-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/css/folio.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/folio.js' | relative_url }}"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">{% include duo.html en="Skip to content" zh="跳到正文" %}</a>
+  <header class="mast">
+    <div class="wrap mast-row">
+      <a class="wordmark" href="{{ '/' | relative_url }}">
+        <img src="{{ '/images/mcaloma.svg' | relative_url }}" alt="" width="40" height="40">McAloma
+      </a>
+      <nav id="navigation" aria-label="Navigation">
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{% include duo.html en="Home" zh="首页" %}</a>
+        {% for link in site.data.navigation.main %}
+          <a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% elsif page.url contains link.url %} aria-current="location"{% endif %}>{% include duo.html en=link.title zh=link.title_zh %}</a>
+        {% endfor %}
+      </nav>
+      <div class="tools" hidden>
+        <button type="button" id="language"><span class="en" lang="zh-CN">中文</span><span class="zh" lang="en">EN</span></button>
+        <button type="button" id="theme">
+          <span class="moon">{% include glyph.html name="moon" %}</span>
+          <span class="sun">{% include glyph.html name="sun" %}</span>
+          <span class="sr-only">{% include duo.html en="Dark mode" zh="深色模式" %}</span>
+        </button>
+        <button type="button" id="menu" aria-controls="navigation" aria-expanded="false">
+          {% include glyph.html name="menu" %}
+          <span class="sr-only">{% include duo.html en="Menu" zh="导航菜单" %}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    {% if page.url == '/' %}
+      {{ content }}
+    {% else %}
+      <article class="prose">
+        {% if page.collection %}
+          {% assign parent = site.data.navigation.main | where_exp: 'item', 'item.url contains page.collection' | first %}
+          <a class="back" href="{{ parent.url | relative_url }}">{% include glyph.html name="arrow" %}{% include duo.html en=parent.title zh=parent.title_zh %}</a>
+        {% endif %}
+        <h1>{% include duo.html en=page.title zh=page.title_zh %}</h1>
+        {{ content }}
+      </article>
+    {% endif %}
+  </main>
+  <footer class="wrap colophon">
+    <span>© {{ site.time | date: '%Y' }} {% include duo.html en="Ri Su" zh="粟日" %}</span>
+    <span class="location">{% include glyph.html name="pin" %}{% include duo.html en=site.author.location zh="中国广州" %}</span>
+    <div>
+      <a href="{{ site.author.researchgate }}">ResearchGate</a>
+      <a href="{{ site.author.zhihu }}">{% include duo.html en="Zhihu" zh="知乎" %}</a>
+      <a href="mailto:{{ site.author.email }}">{% include duo.html en="Email" zh="邮箱" %}</a>
+      <a href="#top" class="up">{% include glyph.html name="arrow" %}<span class="sr-only">{% include duo.html en="Back to top" zh="返回顶部" %}</span></a>
+    </div>
+  </footer>
+  {% if site.analytics.google.tracking_id %}{% include analytics.html %}{% endif %}
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% assign entries = include.items | sort: 'start_year' | reverse %}
+{% for item in entries %}
+  <article class="entry{% if item.thumbnail %} with-photo{% endif %}">
+    {% if item.thumbnail %}
+      <a class="entry-photo" href="{{ item.url | relative_url }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ item.thumbnail | prepend: '/images/' | relative_url }}" width="672" height="448" alt="">
+      </a>
+    {% endif %}
+    <div>
+      <div class="period">{% include duo.html en=item.period zh=item.period_zh %}</div>
+      <h2><a href="{{ item.url | relative_url }}">{% include duo.html en=item.title zh=item.title_zh %}{% include glyph.html name="arrow" %}</a></h2>
+      <p>{% include duo.html en=item.excerpt zh=item.excerpt_zh %}</p>
+    </div>
+  </article>
+{% endfor %}

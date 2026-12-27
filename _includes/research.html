@@ -1,0 +1,27 @@
+<div class="research">
+  {% for work in site.data.research %}
+    {% assign destination = work.project | default: work.preprint | default: work.paper %}
+    <article class="work">
+      <a class="work-art" href="{{ destination }}" tabindex="-1" aria-hidden="true"><img src="{{ work.image | prepend: '/images/' | relative_url }}" alt="" width="600" height="400" loading="lazy"></a>
+      <div>
+        <div class="work-heading">
+          <h3><a href="{{ destination }}">{{ work.name }}{% if include.full %}: {{ work.title }}{% endif %}</a></h3>
+          <span class="venue">{{ work.venue }}{% if include.full and work.pages %}, pp. {{ work.pages }}{% endif %}</span>
+        </div>
+        {% if include.full %}
+          {{ work.authors | markdownify }}
+        {% else %}
+          <p>{% include duo.html en=work.summary zh=work.summary_zh %}</p>
+        {% endif %}
+        <div class="links">
+          {% if work.project %}<a href="{{ work.project }}">{% include duo.html en="Project page" zh="项目主页" %}{% include glyph.html name="arrow" %}</a>{% endif %}
+          {% if work.paper %}<a href="{{ work.paper }}">{% include duo.html en="Paper" zh="论文" %}{% include glyph.html name="arrow" %}</a>{% endif %}
+          {% if work.code %}<a href="{{ work.code }}">{% include duo.html en="Code" zh="代码" %}{% include glyph.html name="arrow" %}</a>{% endif %}
+          {% if include.full and work.poster %}<a href="{{ work.poster }}">{% include duo.html en="Poster" zh="海报" %}{% include glyph.html name="arrow" %}</a>{% endif %}
+          {% if include.full and work.supplement %}<a href="{{ work.supplement }}">{% include duo.html en="Supplement" zh="补充材料" %}{% include glyph.html name="arrow" %}</a>{% endif %}
+          {% if work.preprint %}<a href="{{ work.preprint }}">{% include duo.html en="Preprint" zh="预印本" %}{% include glyph.html name="arrow" %}</a>{% endif %}
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+</div>

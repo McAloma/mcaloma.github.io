@@ -1,0 +1,22 @@
+- name: URICA
+  title: A Uniformity Region Affine Identifier Capture Algorithm for Arbitrary Region Retrieval in Pathology Images
+  authors: "**Ri Su**, Zhao Chen, Caleb Chen Cao, and Lei Chen"
+  venue: CVPR 2026 · Highlight
+  pages: 32777–32786
+  image: urica.webp
+  summary: Given a region of any shape on a pathology slide, URICA finds similar tissue structures on other slides, even at different rotations and scales.
+  summary_zh: 给定病理切片中任意形状的区域，URICA 能跨切片检索相似的组织结构，适应旋转和尺度变化。
+  project: https://mcaloma.github.io/URICA_page/
+  paper: https://mcaloma.github.io/URICA_page/static/pdfs/URICA_CVPR.pdf
+  code: https://github.com/HKUSTMDI/URICA-CVPR26
+  poster: https://mcaloma.github.io/URICA_page/static/pdfs/URICA_CVPR_Poster.pdf
+  supplement: https://mcaloma.github.io/URICA_page/static/pdfs/URICA_CVPR_Appendix.pdf
+
+- name: SCAR
+  title: A Characterization Scheme for Multi-Modal Dataset
+  authors: "**Ri Su**, Zhao Chen, Caleb Chen Cao, Nan Tang, and Lei Chen"
+  venue: arXiv 2025
+  image: scar.webp
+  summary: SCAR measures the scale, coverage, authenticity, and richness of multimodal datasets.
+  summary_zh: SCAR 从规模、覆盖度、真实性和丰富度四个维度刻画多模态数据集。
+  preprint: https://arxiv.org/abs/2508.19659

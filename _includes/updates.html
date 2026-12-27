@@ -1,0 +1,15 @@
+<ol class="updates">
+  {% for entry in site.data.news limit:include.limit %}
+    {% assign day = entry.day | default: 1 %}
+    {% assign date = entry.month | append: '-' | append: day %}
+    {% capture date_en %}{{ date | date: "%b" }} {% if include.full and entry.day %}{{ entry.day }}, {% endif %}{{ date | date: "%Y" }}{% endcapture %}
+    {% capture date_zh %}{{ date | date: "%Y年%-m月" }}{% if include.full and entry.day %}{{ entry.day }}日{% endif %}{% endcapture %}
+    <li>
+      <time datetime="{% if include.full and entry.day %}{{ date | date: "%F" }}{% else %}{{ entry.month }}{% endif %}">{% include duo.html en=date_en zh=date_zh %}</time>
+      <div>
+        <div class="en" lang="en">{{ entry.en | markdownify }}</div>
+        <div class="zh" lang="zh-CN">{{ entry.zh | markdownify }}</div>
+      </div>
+    </li>
+  {% endfor %}
+</ol>
