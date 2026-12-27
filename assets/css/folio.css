@@ -397,7 +397,8 @@ nav a[aria-current]::after {
   .colophon > div { margin: 0; width: 100%; }
   .colophon .location, .colophon .up { margin-left: auto; }
   .prose { margin: 2.3rem 0 3rem; }
-  .prose h1 { margin-bottom: 1.5rem; }
+  .prose h1 { font-size: clamp(1.8rem, 7.65vw, 2.05rem); margin-bottom: 1.5rem; }
+  .prose h1 .zh { word-break: keep-all; }
   .prose h2 { font-size: 1.4rem; }
 }
 @media (max-width: 540px) {
