@@ -1,0 +1,133 @@
+- id: urica
+  name: URICA
+  tier: gold
+  title: Gilded Clockwork Claw
+  title_zh: 鎏金机械爪
+  venue: CVPR 2026 · Highlight
+  summary: URICA breaks a query image into tissue patches. It combines spatial vectors between anchors to find matching regions in a slide database, even after rotation or scaling.
+  summary_zh: URICA 将查询图像拆成组织块，再组合锚点间的空间向量，从病理切片库中找出结构相似的区域，即使这些区域经过旋转或缩放。
+  url: https://mcaloma.github.io/URICA_page/static/pdfs/URICA_CVPR.pdf
+  project: https://mcaloma.github.io/URICA_page/
+  anchor: urica
+
+- id: scar
+  name: SCAR
+  tier: violet
+  title: Amethyst Prism
+  title_zh: 紫晶棱镜
+  venue: arXiv 2025
+  summary: SCAR measures the scale, coverage, authenticity and richness of multimodal datasets to identify smaller subsets that preserve how models generalize to new examples.
+  summary_zh: SCAR 从规模、覆盖度、真实性和丰富度四个维度刻画多模态数据集，寻找能保留模型泛化表现的较小子集。
+  url: https://arxiv.org/abs/2508.19659
+  project: https://github.com/McAloma/SCAR
+  anchor: scar
+
+- id: dephn
+  name: DEPHN
+  tier: blue
+  title: Sapphire Twin Blades
+  title_zh: 苍蓝双刃
+  venue: IJCNN 2023
+  summary: DEPHN predicts several user behaviors together. It uses virtual gradients to adjust how much related tasks learn from each expert in a recommendation model.
+  summary_zh: DEPHN 同时预测多种用户行为，根据任务之间的相关性，用虚拟梯度调节各任务从不同专家网络中学习的程度。
+  url: /files/DEPHN.pdf
+  anchor: dephn
+
+- id: phn
+  name: PHN
+  tier: blue
+  title: Skywing Shield
+  title_zh: 天青翼盾
+  venue: CICAI 2022
+  summary: PHN predicts clicks by weighting three parallel ways of combining user and item features. Trainable residual connections help gradients flow during training.
+  summary_zh: PHN 用软门控为三种并行的特征交互方式分配权重，预测用户点击率，并通过可学习的残差连接缓解训练中的梯度衰减。
+  url: /files/PHN.pdf
+  anchor: phn
+
+- id: mesic-3d
+  name: MESIC-3D
+  tier: blue
+  title: Frostglass Layers
+  title_zh: 霜晶叠片
+  venue: J. Cent. South Univ. (Med. Sci.) 2022
+  summary: A Siamese network selects matching anatomical slices from temporal bone CT scans. A 3D convolutional network then classifies the middle ear using the stacked slices.
+  summary_zh: 孪生网络从颞骨高分辨率 CT 中筛选对应关键解剖层面的切片，将它们堆叠成三维数据块，再由三维卷积网络对中耳影像分类。
+  url: /files/MESIC-3D.pdf
+  anchor: mesic-3d
+
+- id: mesic
+  name: MESIC
+  tier: blue
+  title: Azure Compass
+  title_zh: 碧蓝罗盘
+  venue: ESWA 2022
+  summary: MESIC first locates the middle ear in CT images. A second network distinguishes normal ears from those with cholesteatoma or chronic suppurative otitis media.
+  summary_zh: MESIC 先从 CT 图像中定位中耳结构，再用第二个网络区分正常中耳、中耳胆脂瘤和慢性化脓性中耳炎。
+  url: /files/MESIC.pdf
+  anchor: mesic
+
+- id: hires
+  name: HIRES
+  tier: green
+  title: Emerald Spyglass
+  title_zh: 翡翠单筒镜
+  venue: ESWA 2026
+  summary: HIRES builds a graph linking tissue patches across magnifications and connecting similar patches at each level, so users can search slides at different scales.
+  summary_zh: HIRES 用分层图索引连接不同放大倍数下的对应组织块，并在每一层关联相似图块，支持跨尺度检索病理切片中的区域。
+  url: https://doi.org/10.1016/j.eswa.2026.132867
+  anchor: hires
+
+- id: scarnet
+  name: SCARNet
+  tier: green
+  title: Jade Hourglass
+  title_zh: 翠玉沙漏
+  venue: Multimedia Tools Appl. 2025
+  summary: SCARNet stacks one-dimensional convolutions in a pyramid to capture trends and recurring patterns, then forecasts values in time series whose variance changes over time.
+  summary_zh: SCARNet 针对方差随时间变化的序列，用金字塔结构的一维卷积提取趋势和周期规律，再由全连接层预测未来值。
+  url: https://doi.org/10.1007/s11042-024-19322-5
+  anchor: scarnet
+
+- id: fafcnn
+  name: FaFCNN
+  tier: green
+  title: Emerald Bloom
+  title_zh: 绿宝石之花
+  venue: IEEE SMC 2023
+  summary: FaFCNN learns how medical features from different sources interact and uses adversarial training to align them for disease classification, even when records are incomplete.
+  summary_zh: FaFCNN 学习不同来源的医疗特征之间的交互关系，并用对抗训练对齐这些特征，在数据有缺失时也能进行疾病分类。
+  url: https://doi.org/10.1109/SMC53992.2023.10394649
+  anchor: fafcnn
+
+- id: dadin
+  name: DADIN
+  tier: green
+  title: Twin Jade Rings
+  title_zh: 双生玉环
+  venue: ESWA 2024
+  summary: DADIN uses adversarial training to align user interests across two domains, letting a recommender draw on behavior in one domain to predict clicks in another.
+  summary_zh: DADIN 通过对抗训练对齐两个领域中的用户兴趣，让推荐系统利用用户在一个领域的行为，预测其在另一个领域的点击率。
+  url: https://doi.org/10.1016/j.eswa.2023.122880
+  anchor: dadin
+
+- id: omcnic
+  name: OMCNIC
+  tier: green
+  title: Verdant Star Chart
+  title_zh: 碧星图卷
+  venue: Multimedia Tools Appl. 2023
+  summary: OMCNIC treats middle ear CT patches as nodes in a graph. It combines their visual features and spatial relationships to distinguish two diseases from normal anatomy.
+  summary_zh: OMCNIC 将中耳 CT 图块作为图中的节点，融合图块的视觉特征和空间关系，区分正常中耳、慢性化脓性中耳炎与中耳胆脂瘤。
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10157598/
+  anchor: structure-constrained
+
+- id: pos-clasnet
+  name: PoS-ClasNet
+  tier: green
+  title: Staff of the Emerald Pulse
+  title_zh: 翠光脉冲法杖
+  venue: JEIT 2022
+  summary: PoS-ClasNet locates individual swallows in high-resolution manometry images, then uses the pressure pattern of each swallow to classify the strength of esophageal contractions.
+  summary_zh: PoS-ClasNet 从高分辨率食管测压图中定位并提取每次吞咽的图像片段，再根据压力变化特征对食管收缩强度分类。
+  url: https://jeit.ac.cn/cn/article/doi/10.11999/JEIT210909
+  anchor: esophageal

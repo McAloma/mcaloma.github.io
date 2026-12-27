@@ -1,55 +1,39 @@
 ---
 layout: folio
 ---
-<section class="bio" aria-labelledby="name">
-  <div>
-    <h1 id="name">Ri Su <span lang="zh-CN">粟日</span></h1>
-    {{ content }}
-    <div class="contacts">
-      <a href="mailto:{{ site.author.email }}">{% include glyph.html name="mail" %}{% include duo.html en="Email" zh="邮箱" %}</a>
-      <a href="https://github.com/{{ site.author.github }}">{% include glyph.html name="github" %}GitHub</a>
-      <a href="{{ site.author.orcid }}">{% include glyph.html name="orcid" %}ORCID</a>
-      <a href="{{ '/cv/' | relative_url }}">{% include glyph.html name="doc" %}{% include duo.html en="CV" zh="简历" %}</a>
+{% include workshop.html %}
+
+<div class="wrap">
+  <section class="chapter" aria-labelledby="news">
+    <div class="chapter-head">
+      <h2 id="news">{% include glyph.html name="news" %}{% include duo.html en="Recent news" zh="近期动态" %}</h2>
+      <a href="{{ '/news/' | relative_url }}">{% include duo.html en="All news" zh="全部动态" %}{% include glyph.html name="arrow" %}</a>
     </div>
-  </div>
-  <a class="tabby" href="{{ site.author.avatar | prepend: '/images/' | relative_url }}" aria-haspopup="dialog">
-    <img width="1164" height="776" src="{{ '/images/reading-tabby.webp' | relative_url }}" alt="" fetchpriority="high">
-    <span class="sr-only">{% include duo.html en="See the cat from my original homepage" zh="看看原来主页上的猫" %}</span>
-    <span class="caption" lang="zh-CN" aria-hidden="true">咪咪糊糊
-      <svg viewBox="0 0 50 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M2 3Q36 0 45 28m0 0-11-6m11 6 2-12"/></svg>
-    </span>
-  </a>
-</section>
+    {% include updates.html limit=3 %}
+  </section>
 
-<section class="chapter" aria-labelledby="news">
-  <div class="chapter-head">
-    <h2 id="news">{% include glyph.html name="news" %}{% include duo.html en="Recent news" zh="近期动态" %}</h2>
-    <a href="{{ '/news/' | relative_url }}">{% include duo.html en="All news" zh="全部动态" %}{% include glyph.html name="arrow" %}</a>
-  </div>
-  {% include updates.html limit=3 %}
-</section>
+  <section class="chapter" aria-labelledby="selected-research">
+    <div class="chapter-head">
+      <h2 id="selected-research">{% include glyph.html name="book" %}{% include duo.html en="Selected research" zh="精选研究" %}</h2>
+      <a href="{{ '/publications/' | relative_url }}">{% include duo.html en="All publications" zh="全部论文" %}{% include glyph.html name="arrow" %}</a>
+    </div>
+    {% include research.html %}
+  </section>
 
-<section class="chapter" aria-labelledby="selected-research">
-  <div class="chapter-head">
-    <h2 id="selected-research">{% include glyph.html name="book" %}{% include duo.html en="Selected research" zh="精选研究" %}</h2>
-    <a href="{{ '/publications/' | relative_url }}">{% include duo.html en="All publications" zh="全部论文" %}{% include glyph.html name="arrow" %}</a>
-  </div>
-  {% include research.html %}
-</section>
-
-<section class="chapter" aria-labelledby="education">
-  <div class="chapter-head">
-    <h2 id="education">{% include glyph.html name="cap" %}{% include duo.html en="Education" zh="教育背景" %}</h2>
-    <a href="{{ '/cv/' | relative_url }}">{% include duo.html en="Full CV" zh="完整简历" %}{% include glyph.html name="arrow" %}</a>
-  </div>
-  <ul class="degrees">
-    <li><span>2024 – {% include duo.html en="Present" zh="至今" %}</span><strong>{% include duo.html en="Hong Kong University of Science and Technology (Guangzhou)" zh="香港科技大学（广州）" %}</strong>{% include duo.html en="PhD student" zh="博士在读" %}</li>
-    <li><span>2020 – 2023</span><strong>{% include duo.html en="Central South University" zh="中南大学" %}</strong>{% include duo.html en="M.S. in Statistics" zh="统计学硕士" %}</li>
-    <li><span>2015 – 2019</span><strong>{% include duo.html en="Taiyuan University of Technology" zh="太原理工大学" %}</strong>{% include duo.html en="B.S. in Applied Mathematics" zh="应用数学学士" %}</li>
-  </ul>
-</section>
+  <section class="chapter" aria-labelledby="education">
+    <div class="chapter-head">
+      <h2 id="education">{% include glyph.html name="cap" %}{% include duo.html en="Education" zh="教育背景" %}</h2>
+      <a href="{{ '/cv/' | relative_url }}">{% include duo.html en="Full CV" zh="完整简历" %}{% include glyph.html name="arrow" %}</a>
+    </div>
+    <ul class="degrees">
+      <li><span>2024 – {% include duo.html en="Present" zh="至今" %}</span><strong>{% include duo.html en="Hong Kong University of Science and Technology (Guangzhou)" zh="香港科技大学（广州）" %}</strong>{% include duo.html en="PhD student" zh="博士在读" %}</li>
+      <li><span>2020 – 2023</span><strong>{% include duo.html en="Central South University" zh="中南大学" %}</strong>{% include duo.html en="M.S. in Statistics" zh="统计学硕士" %}</li>
+      <li><span>2015 – 2019</span><strong>{% include duo.html en="Taiyuan University of Technology" zh="太原理工大学" %}</strong>{% include duo.html en="B.S. in Applied Mathematics" zh="应用数学学士" %}</li>
+    </ul>
+  </section>
+</div>
 <dialog id="portrait" aria-labelledby="portrait-caption">
   <form method="dialog"><button autofocus>{% include glyph.html name="close" %}<span class="sr-only">{% include duo.html en="Close" zh="关闭" %}</span></button></form>
-  <img src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="咪咪糊糊" width="600" height="612" loading="lazy">
-  <p id="portrait-caption">{% include duo.html en="The original face of McAloma." zh="McAloma 最初的头像。" %}</p>
+  <img src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="Ri Su" width="1062" height="1172" loading="lazy">
+  <p id="portrait-caption">Ri Su · 粟日</p>
 </dialog>

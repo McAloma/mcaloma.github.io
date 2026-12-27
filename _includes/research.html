@@ -1,7 +1,7 @@
 <div class="research">
   {% for work in site.data.research %}
     {% assign destination = work.project | default: work.preprint | default: work.paper %}
-    <article class="work">
+    <article class="work" id="{{ work.name | downcase }}">
       <a class="work-art" href="{{ destination }}" tabindex="-1" aria-hidden="true"><img src="{{ work.image | prepend: '/images/' | relative_url }}" alt="" width="600" height="400" loading="lazy"></a>
       <div>
         <div class="work-heading">

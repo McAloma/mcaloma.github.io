@@ -1,0 +1,92 @@
+<div class="workshop" data-tier="gold">
+  <div class="river">
+    <div class="bench">
+      <section class="bio" aria-labelledby="name">
+        <div class="identity">
+          <a class="portrait-link" href="{{ site.author.avatar | prepend: '/images/' | relative_url }}" aria-haspopup="dialog">
+            <span><img width="1062" height="1172" src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="Ri Su" fetchpriority="high"></span>
+          </a>
+          <div>
+            <h1 id="name">Ri Su <span lang="zh-CN">粟日</span></h1>
+            <div class="place">{% include glyph.html name="pin" %}{% include duo.html en=site.author.location zh="中国广州" %}</div>
+          </div>
+        </div>
+        {{ content }}
+        <div class="contacts">
+          <a href="mailto:{{ site.author.email }}">{% include glyph.html name="mail" %}{% include duo.html en="Email" zh="邮箱" %}</a>
+          <a href="https://github.com/{{ site.author.github }}">{% include glyph.html name="github" %}GitHub</a>
+          <a href="{{ site.author.orcid }}">{% include glyph.html name="orcid" %}ORCID</a>
+          <a href="{{ '/cv/' | relative_url }}">{% include glyph.html name="doc" %}{% include duo.html en="CV" zh="简历" %}</a>
+        </div>
+      </section>
+
+      <div class="theater" aria-hidden="true">
+        <div class="familiar">
+          {% for item in site.data.gear %}
+            <img data-skin="{{ item.id }}" src="{{ item.id | append: '.webp' | prepend: '/images/shop/' | relative_url }}" alt="" {% if forloop.first %}fetchpriority="high"{% else %}fetchpriority="low" hidden{% endif %}>
+          {% endfor %}
+        </div>
+        <canvas class="magic"></canvas>
+        <figure class="projection" hidden>
+          <canvas width="560" height="320"></canvas>
+          <figcaption></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <section class="shop" id="shop" aria-labelledby="shop-title">
+    <div class="counter">
+      <div class="inventory">
+        <div class="rack">
+          <h2 id="shop-title">
+            <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round">
+              <path d="M3 12 6 4h20l3 8a3.3 3.3 0 0 1-6.5 0 3.25 3.25 0 0 1-6.5 0 3.25 3.25 0 0 1-6.5 0A3.3 3.3 0 0 1 3 12ZM10 11l1.5-7M16 11V4m6 7-1.5-7M6 18v9h20v-9M16 17l3.5 4-3.5 4-3.5-4Z"/>
+            </svg>
+            {% include duo.html en="Paper Shop" zh="论文装备店" %}
+          </h2>
+          <span class="hint" hidden>{% include duo.html en="Pick an item to equip" zh="点击装备，试用技能" %}</span>
+        </div>
+        <div class="items" role="group" aria-labelledby="shop-title">
+          {% for item in site.data.gear %}
+            <a class="item" data-item="{{ item.id }}" data-tier="{{ item.tier }}" href="{{ '/publications/' | relative_url }}#{{ item.anchor }}">
+              <img src="{{ item.id | prepend: '/images/shop/icon-' | append: '.webp' | relative_url }}" width="180" height="180" alt="">
+              <span class="item-label">{{ item.name }} · {% include duo.html en=item.title zh=item.title_zh %}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="details">
+        <div aria-live="polite" aria-atomic="true">
+          {% for item in site.data.gear %}
+            <article data-paper="{{ item.id }}" {% unless forloop.first %}hidden{% endunless %}>
+              <div class="paper-meta">
+                <span class="tier">
+                  {% case item.tier %}
+                    {% when 'gold' %}{% include duo.html en="Legendary" zh="传说" %}
+                    {% when 'violet' %}{% include duo.html en="Epic" zh="史诗" %}
+                    {% when 'blue' %}{% include duo.html en="Major work" zh="主要工作" %}
+                    {% when 'green' %}{% include duo.html en="Collaboration" zh="合作研究" %}
+                  {% endcase %}
+                </span>
+                <span>{{ item.venue }}</span>
+              </div>
+              <h3><a href="{{ '/publications/' | relative_url }}#{{ item.anchor }}">{{ item.name }}</a> <span class="relic">{% include duo.html en=item.title zh=item.title_zh %}</span></h3>
+              <p>{% include duo.html en=item.summary zh=item.summary_zh %}</p>
+              <div class="links">
+                <a href="{{ item.url | relative_url }}">{% include duo.html en="Paper" zh="论文" %}{% include glyph.html name="arrow" %}</a>
+                {% if item.project %}
+                  <a href="{{ item.project }}">{% if item.id == "scar" %}{% include duo.html en="Code" zh="代码" %}{% else %}{% include duo.html en="Project" zh="项目主页" %}{% endif %}{% include glyph.html name="arrow" %}</a>
+                {% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+        <button class="replay" type="button" hidden>
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+          {% include duo.html en="Replay" zh="重放技能" %}
+        </button>
+      </div>
+    </div>
+  </section>
+</div>

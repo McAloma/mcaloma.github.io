@@ -18,6 +18,11 @@
   </script>
   <link rel="stylesheet" href="{{ '/assets/css/folio.css' | relative_url }}">
   <script defer src="{{ '/assets/js/folio.js' | relative_url }}"></script>
+  {% if page.url == '/' %}
+    <link rel="stylesheet" href="{{ '/assets/css/workshop.css' | relative_url }}">
+    <script defer src="{{ '/assets/js/techniques.js' | relative_url }}"></script>
+    <script defer src="{{ '/assets/js/workshop.js' | relative_url }}"></script>
+  {% endif %}
 </head>
 <body id="top">
   <a class="skip" href="#main">{% include duo.html en="Skip to content" zh="跳到正文" %}</a>
@@ -46,7 +51,7 @@
       </div>
     </div>
   </header>
-  <main class="wrap" id="main" tabindex="-1">
+  <main{% unless page.url == '/' %} class="wrap"{% endunless %} id="main" tabindex="-1">
     {% if page.url == '/' %}
       {{ content }}
     {% else %}

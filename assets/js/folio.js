@@ -4,7 +4,7 @@
   const menu = document.querySelector('#menu');
   const navigation = document.querySelector('#navigation');
   const language = document.querySelector('#language');
-  const tabby = document.querySelector('.tabby');
+  const portraitLink = document.querySelector('.portrait-link');
   const portrait = document.querySelector('#portrait');
 
   function save(key, value) {
@@ -45,7 +45,7 @@
   });
 
   if (portrait && portrait.showModal) {
-    tabby.addEventListener('click', event => {
+    portraitLink.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       portrait.showModal();

@@ -149,81 +149,6 @@ nav a[aria-current]::after {
 #language { font-size: .9rem; font-weight: 550; }
 #menu { display: none; }
 
-/* Introduction and portrait */
-.bio {
-  display: grid;
-  grid-template-columns: 1.17fr 1fr;
-  align-items: center;
-  gap: 4%;
-  padding: clamp(3.25rem, 5vw, 4.5rem) 0 clamp(3rem, 4.6vw, 4rem);
-}
-.bio h1 {
-  display: flex;
-  align-items: baseline;
-  gap: .29em;
-  font-size: clamp(3.65rem, 5.8vw, 5rem);
-  font-weight: 600;
-  letter-spacing: -.058em;
-  line-height: 1;
-}
-.bio h1 span, .caption {
-  font-family: STKaiti, KaiTi, "Kaiti SC", "Songti SC", serif;
-  font-weight: 500;
-  letter-spacing: .04em;
-}
-.bio h1 span {
-  position: relative;
-  font-size: .48em;
-  color: var(--accent);
-}
-.bio h1 span::after {
-  content: "";
-  position: absolute;
-  width: 99%;
-  height: 8%;
-  left: 1%;
-  bottom: -.11em;
-  border-radius: 50%;
-  background: var(--gold);
-  transform: rotate(-4deg);
-}
-.bio p { text-wrap: pretty; font-size: 1.125rem; line-height: 1.68; margin-top: 1.2rem; }
-.bio p a:last-child { white-space: nowrap; }
-.bio p + p { margin-top: .7rem; }
-.bio strong {
-  background: linear-gradient(transparent 68%, var(--marker) 68% 92%, transparent 92%);
-}
-.contacts { margin-top: 1.6rem; gap: clamp(1.2rem, 2.3vw, 2rem); flex-wrap: wrap; }
-.contacts a, .chapter-head a, .links a, .back { gap: .45em; }
-.contacts a { min-height: 34px; }
-.tabby { display: block; position: relative; color: var(--muted); }
-.tabby img { width: 100%; }
-.caption {
-  position: absolute;
-  display: flex;
-  align-items: start;
-  left: 8%;
-  top: -2%;
-  font-size: clamp(.95rem, 1.47vw, 1.24rem);
-  transform: rotate(-8deg);
-}
-.caption svg { width: 2.6em; margin: .75em 0 0 .35em; transform: rotate(12deg); }
-.tabby:hover .caption { color: var(--accent); transform: translateY(-3px) rotate(-12deg); }
-#portrait {
-  padding: 14px;
-  background: var(--paper);
-  color: var(--ink);
-  border-radius: 6px;
-  border: none;
-  text-align: center;
-  max-width: min(360px, 85vw);
-  transform: rotate(-2deg);
-}
-#portrait img { max-height: 65vh; width: auto; margin: auto; object-fit: contain; }
-#portrait::backdrop { background: rgb(15 30 24 / 55%); }
-#portrait button { position: absolute; top: 20px; right: 20px; background: var(--paper); }
-#portrait p { font: 500 1.1rem/1.6 var(--serif); padding: .85rem 0 .3rem; }
-
 /* News and research */
 .chapter { padding: 2.35rem 0 2.6rem; border-top: 1px solid var(--line); }
 .chapter-head { justify-content: space-between; gap: .8rem; margin-bottom: 1.5rem; }
@@ -309,6 +234,7 @@ nav a[aria-current]::after {
 .prose ul { padding-left: 1.25rem; margin-block: 1rem; }
 .prose ul li + li { margin-top: .75rem; }
 .prose li::marker { color: var(--accent); }
+.prose :is(.work, li):target { scroll-margin-top: 2rem; background: var(--tint); box-shadow: 0 0 0 .5rem var(--tint); }
 .prose .work img { margin: 0; }
 .prose .work-heading { gap: .45rem; }
 .prose .work h3 { font-size: 1.23rem; line-height: 1.35; }
@@ -336,7 +262,6 @@ nav a[aria-current]::after {
 
 @media (max-width: 1020px) {
   .wrap { width: 91%; }
-  .bio p { font-size: 1.06rem; }
   .mast-row { gap: 1rem; }
   nav { gap: 1rem; }
   nav a { font-size: .89rem; }
@@ -359,10 +284,6 @@ nav a[aria-current]::after {
   nav:has(+ .tools:not([hidden])):not(.open) { display: none; }
   nav a { font-size: .95rem; padding: .35rem 0; width: fit-content; }
   nav a[aria-current]::after { bottom: 0; }
-  .bio { gap: 2%; }
-  .bio h1 { font-size: 3.55rem; }
-  .contacts { gap: 1.2rem; }
-  .contacts a { font-size: .93rem; }
   .degrees li { grid-template-columns: 8rem 1fr; gap: .12rem 1rem; }
   .degrees strong + span, .degrees strong + span + span { grid-column: 2; }
   .colophon { flex-wrap: wrap; }
@@ -371,13 +292,6 @@ nav a[aria-current]::after {
   .wrap { width: min(89%, 580px); }
   .wordmark { font-size: 1.3rem; gap: .4rem; }
   .wordmark img { width: 34px; }
-  .bio { display: flex; flex-direction: column; align-items: stretch; padding: 2.4rem 0 1.7rem; gap: 1.8rem; }
-  .bio p { font-size: 1rem; line-height: 1.66; margin-top: 1rem; }
-  .bio h1 { font-size: 3.45rem; }
-  .tabby { width: min(94%, 365px); margin-inline: auto; }
-  .caption { top: -3%; }
-  .contacts { margin-top: 1rem; justify-content: space-between; gap: .5rem; max-width: 350px; }
-  .contacts a { gap: .35em; }
   .chapter { padding: 1.7rem 0 2rem; }
   .chapter-head { margin-bottom: 1.25rem; }
   .chapter-head h2 { font-size: 1.55rem; }
@@ -413,17 +327,16 @@ nav a[aria-current]::after {
   .prose .work h3 { font-size: 1.1rem; margin-bottom: .5rem; }
 }
 @media (max-width: 380px) {
-  .contacts a { font-size: .85rem; }
   nav { grid-template-columns: 1fr 1fr; }
   .tools { gap: 0; }
   .tools button { width: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .wordmark img, .tabby .caption, .chapter-head a .glyph { transition: transform .2s; }
+  .wordmark img, .chapter-head a .glyph { transition: transform .2s; }
 }
 @media print {
-  .mast, .colophon, .back, .tabby { display: none; }
+  .mast, .colophon, .back { display: none; }
   :root { --paper: white; --text: black; --accent: black; --ink: black; --muted: #333; }
   .wrap { width: 100%; }
   .work, .prose li { break-inside: avoid; }

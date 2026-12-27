@@ -20,3 +20,4 @@
   summary: SCAR measures the scale, coverage, authenticity, and richness of multimodal datasets.
   summary_zh: SCAR 从规模、覆盖度、真实性和丰富度四个维度刻画多模态数据集。
   preprint: https://arxiv.org/abs/2508.19659
+  code: https://github.com/McAloma/SCAR
