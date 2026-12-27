@@ -4,7 +4,8 @@
       <section class="bio parchment" aria-labelledby="name">
         <div class="identity">
           <a class="portrait-link" href="{{ site.author.avatar | prepend: '/images/' | relative_url }}" aria-haspopup="dialog">
-            <span><img width="1062" height="1172" src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="Ri Su" fetchpriority="high"></span>
+            <span class="portrait-frame"><img width="1062" height="1172" src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="Ri Su" fetchpriority="high"></span>
+            <span class="sr-only">{% include duo.html en="View full photo" zh="查看完整照片" %}</span>
           </a>
           <div>
             <h1 id="name">Ri Su <span lang="zh-CN">粟日</span></h1>
