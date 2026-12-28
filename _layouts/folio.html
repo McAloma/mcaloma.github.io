@@ -24,9 +24,13 @@
     <script defer src="{{ '/assets/js/topics.js' | relative_url }}?v=results"></script>
   {% endif %}
   {% if page.url == '/' %}
-    <link rel="stylesheet" href="{{ '/assets/css/showcase.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/showcase.css' | relative_url }}?v=methods">
     <link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}?v=topics">
-    <script defer src="{{ '/assets/js/showcase.js' | relative_url }}"></script>
+    {% assign diagrams = 'drawing retrieval features recommendation imaging player' | split: ' ' %}
+    {% for script in diagrams %}
+      <script defer src="{{ '/assets/js/diagrams/' | append: script | append: '.js' | relative_url }}"></script>
+    {% endfor %}
+    <script defer src="{{ '/assets/js/showcase.js' | relative_url }}?v=methods"></script>
   {% else %}
     <link rel="stylesheet" href="{{ '/assets/css/chapters.css' | relative_url }}?v=results">
   {% endif %}

@@ -21,20 +21,20 @@
         </div>
       </section>
 
-      <div class="reader" aria-hidden="true"></div>
       <section class="screen" id="results" aria-labelledby="result-heading">
-        <h2 class="sr-only" id="result-heading">{% include duo.html en="Research results" zh="论文实验结果" %}</h2>
+        <h2 class="sr-only" id="result-heading">{% include duo.html en="Methods and results" zh="研究方法与实验结果" %}</h2>
         <div class="paging" hidden>
           <button type="button" data-step="-1">{% include glyph.html name="arrow" %}<span class="sr-only">{% include duo.html en="Previous paper" zh="上一篇论文" %}</span></button>
           <span class="position"></span>
           <button type="button" data-step="1">{% include glyph.html name="arrow" %}<span class="sr-only">{% include duo.html en="Next paper" zh="下一篇论文" %}</span></button>
         </div>
-        <div aria-live="polite" aria-atomic="true">
+        {% include method-player.html %}
+        <div class="paper-views">
           {% for paper in site.data.papers %}
             {% assign result = site.data.results[paper.id] %}
             <article data-result="{{ paper.id }}" data-tier="{{ paper.tier }}" {% unless forloop.first %}hidden{% endunless %}>
               <header>
-                <h3>{{ paper.name }}</h3>
+                <h3><img class="paper-icon" src="{{ '/images/pixel/icon-' | append: paper.id | append: '.webp' | relative_url }}" width="38" height="38" alt="">{{ paper.name }}</h3>
                 <span>{{ paper.venue }}</span>
               </header>
               <div class="experiment">
@@ -90,6 +90,7 @@
         <div class="paper-list" data-filter="all" role="group" aria-labelledby="papers-title">
           {% for paper in site.data.papers %}
             <a data-select="{{ paper.id }}" data-topics="{{ paper.topics | join: ' ' }}" data-tier="{{ paper.tier }}" href="{{ '/publications/' | relative_url }}#{{ paper.anchor }}">
+              <img class="paper-icon" src="{{ '/images/pixel/icon-' | append: paper.id | append: '.webp' | relative_url }}" width="34" height="34" alt="">
               <strong>{{ paper.name }}</strong>
               <span class="year">{{ paper.venue | split: ' · ' | first | split: ' ' | last }}</span>
               <span class="topic-title">{% include duo.html en=paper.title zh=paper.title_zh %}</span>

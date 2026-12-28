@@ -7,18 +7,25 @@
   const paging = screen.querySelector('.paging');
   let visible = papers;
   let current;
+  let view = 'method';
+  const player = window.PaperDiagrams?.createPlayer?.(screen, next => {
+    if (next !== view) select(current, {mode: next});
+  });
 
-  function select(paper, {share = true, reveal = false} = {}) {
+  function select(paper, {share = true, reveal = false, mode = view, restart = true} = {}) {
     current = paper;
+    view = player ? mode : 'results';
     const id = paper.dataset.select;
     for (const link of papers) link.setAttribute('aria-pressed', link === paper);
-    for (const plot of plots) plot.hidden = plot.dataset.result !== id;
+    for (const plot of plots) {
+      plot.hidden = plot.dataset.result !== id;
+      if (!plot.hidden) player?.show(plot, view, restart);
+    }
     for (const summary of descriptions) summary.hidden = summary.dataset.paper !== id;
     paging.querySelector('.position').textContent = (visible.indexOf(paper) + 1) + ' / ' + visible.length;
     paging.hidden = visible.length < 2;
-    if (share && location.hash !== '#paper-' + id) {
-      history.replaceState(history.state, '', '#paper-' + id);
-    }
+    const hash = (view === 'results' ? '#results-' : '#paper-') + id;
+    if (share && location.hash !== hash) history.replaceState(history.state, '', hash);
     if (reveal) {
       const block = matchMedia('(max-width: 910px)').matches ? 'start' : 'nearest';
       screen.scrollIntoView({block, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
@@ -32,7 +39,7 @@
     paper.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      select(paper, {reveal: true});
+      select(paper, {reveal: true, mode: 'method'});
     });
     paper.addEventListener('keydown', event => {
       if (event.key === ' ') {
@@ -62,7 +69,7 @@
   }
   list.addEventListener('filterpapers', event => {
     visible = event.detail;
-    if (visible.length) select(visible.includes(current) ? current : visible[0]);
+    if (visible.length) select(visible.includes(current) ? current : visible[0], {restart: false});
   });
 
   function localizeOptions() {
@@ -107,11 +114,11 @@
   }
 
   function fromLink() {
-    // Redirect old bookmarks to the corresponding research result.
-    const match = location.hash.match(/^#(?:paper|equip)-(.+)$/);
-    const paper = match && papers.find(link => link.dataset.select === match[1]);
+    // Old bookmarks still open the corresponding paper.
+    const match = location.hash.match(/^#(paper|equip|results)-(.+)$/);
+    const paper = match && papers.find(link => link.dataset.select === match[2]);
     if (paper?.hidden) document.querySelector('[data-topic="all"]').click();
-    if (paper) select(paper, {reveal: true});
+    if (paper) select(paper, {reveal: true, mode: match[1] === 'results' ? 'results' : 'method'});
     else if (!current) select(papers[0], {share: false});
   }
   fromLink();
