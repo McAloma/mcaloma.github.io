@@ -1,0 +1,39 @@
+{% if sample.image %}
+  {% comment %}Unmodified tissue panels from URICA, Figure 5, in publication order.{% endcomment %}
+  <a class="retrieval" href="{{ result.figure }}">
+    {% assign ranks = "query rank1 rank5" | split: " " %}
+    {% for rank in ranks %}
+      <span>
+        <img src="{{ '/images/results/' | relative_url }}{{ sample.image }}-{{ rank }}.jpg" alt="{{ sample.label }} · {{ rank }}" {% unless sample == result.cases.first %}loading="lazy"{% endunless %}>
+        {% case rank %}
+          {% when 'query' %}{% include duo.html en="Query region" zh="查询区域" %}
+          {% when 'rank1' %}{% include duo.html en="Rank 1" zh="第 1 名" %}
+          {% when 'rank5' %}{% include duo.html en="Rank 5" zh="第 5 名" %}
+        {% endcase %}
+      </span>
+    {% endfor %}
+  </a>
+{% elsif sample.points %}
+  {% comment %}A dot plot with explicit axis limits, so small AUC differences are legible.{% endcomment %}
+  {% assign low = sample.axis.first %}
+  {% assign high = sample.axis.last %}
+  {% assign span = high | minus: low %}
+  <div class="dot-plot">
+    {% for point in sample.points %}
+      {% assign location = point[1] | minus: low | times: 100.0 | divided_by: span %}
+      <span>{{ point[0] | escape }}</span>
+      <span class="track" aria-hidden="true" style="--point:{{ location | round: 3 }}%"></span>
+      <strong>{{ point[1] }}{{ result.unit }}</strong>
+    {% endfor %}
+    <div class="limits" aria-hidden="true"><span>{{ low }}{{ result.unit }}</span><span>{{ high }}{{ result.unit }}</span></div>
+  </div>
+{% else %}
+  <dl class="statistics">
+    {% for stat in sample.stats %}
+      <div>
+        <dt>{% assign label = stat[1] %}{% include duo.html en=label zh=stat.last %}</dt>
+        <dd>{{ stat[0] | escape }}</dd>
+      </div>
+    {% endfor %}
+  </dl>
+{% endif %}

@@ -1,0 +1,179 @@
+# Each comparison uses one dataset, task and metric. Preserve the source precision.
+# The first case also supplies the takeaway on the Publications page.
+urica:
+  source: https://mcaloma.github.io/URICA_page/static/pdfs/URICA_CVPR.pdf#page=7
+  ref: 2
+  figure: https://mcaloma.github.io/URICA_page/static/pdfs/URICA_CVPR.pdf#page=8
+  cases:
+    - label: Gastrointestinal
+      zh: 胃肠道
+      image: gi
+      note: On 2,690 gastrointestinal queries from TCGA, URICA achieved a mean overlap (mIoU@5) of 0.5953, compared with 0.3087 for the sampling baseline.
+      note_zh: 在 TCGA 的 2,690 个胃肠道组织查询中，URICA 前五名结果的平均交并比（mIoU@5）为 0.5953，采样基线为 0.3087。
+    - label: Hematopoietic
+      zh: 造血组织
+      image: blood
+      note: On 286 hematopoietic queries from TCGA, URICA achieved a mean overlap (mIoU@5) of 0.6160, compared with 0.2846 for the sampling baseline.
+      note_zh: 在 TCGA 的 286 个造血组织查询中，URICA 前五名结果的平均交并比（mIoU@5）为 0.6160，采样基线为 0.2846。
+    - label: Endocrine
+      zh: 内分泌系统
+      image: endocrine
+      note: On 1,163 endocrine queries from TCGA, URICA achieved a mean overlap (mIoU@5) of 0.6393, compared with 0.2741 for the sampling baseline.
+      note_zh: 在 TCGA 的 1,163 个内分泌系统组织查询中，URICA 前五名结果的平均交并比（mIoU@5）为 0.6393，采样基线为 0.2741。
+    - label: Gynecologic
+      zh: 妇科组织
+      image: gyn
+      note: On 2,562 gynecologic queries from TCGA, URICA achieved a mean overlap (mIoU@5) of 0.5730, compared with 0.2960 for the sampling baseline.
+      note_zh: 在 TCGA 的 2,562 个妇科组织查询中，URICA 前五名结果的平均交并比（mIoU@5）为 0.5730，采样基线为 0.2960。
+
+scar:
+  source: https://arxiv.org/pdf/2508.19659#page=5
+  ref: 2
+  metric: Test accuracy · CLIP
+  metric_zh: 测试准确率 · CLIP
+  unit: "%"
+  cases:
+    - label: Flickr30k · Image
+      zh: Flickr30k · 图像
+      axis: [40, 47]
+      points: [[SCAR, "45.97"], [Average, "43.32"], [Random, "40.83"]]
+      note: On Flickr30k images, a CLIP linear classifier reached 45.97% accuracy with SCAR-guided data selection and 40.83% with random sampling, averaged over three runs.
+      note_zh: 在 Flickr30k 图像上，用 SCAR 选取补充数据后，基于 CLIP 的线性分类器三次实验的平均准确率为 45.97%，随机采样为 40.83%。
+    - label: COCO · Text
+      zh: COCO · 文本
+      axis: [58, 63]
+      points: [[SCAR, "62.27"], [Average, "61.79"], [Random, "58.93"]]
+      note: With CLIP text features on COCO Captions, SCAR improved mean accuracy by 3.34 percentage points over random sampling across three runs.
+      note_zh: 使用 COCO Captions 的 CLIP 文本特征时，SCAR 在三次实验中的平均准确率比随机采样高 3.34 个百分点。
+
+dephn:
+  source: /files/DEPHN.pdf#page=8
+  ref: II
+  metric: Ali-CCP · AUC
+  cases:
+    - label: Conversion
+      zh: 转化率预测
+      axis: [0.63, 0.67]
+      points: [[DE-PHN, "0.663543"], [MT-PHN, "0.655160"], [MMoE, "0.638755"]]
+      note: On Ali-CCP, DEPHN improved conversion prediction AUC from 0.655160 with MT-PHN to 0.663543. The gain was smaller for click prediction.
+      note_zh: 在 Ali-CCP 上，DEPHN 将转化率预测的 AUC 从 MT-PHN 的 0.655160 提高到 0.663543。点击率预测的提升较小。
+    - label: Click
+      zh: 点击率预测
+      axis: [0.62, 0.627]
+      points: [[DE-PHN, "0.625885"], [MT-PHN, "0.625701"], [MMoE, "0.620267"]]
+      note: On the click prediction task, DEPHN scored 0.625885 AUC, just 0.000184 above MT-PHN.
+      note_zh: 在点击率预测任务上，DEPHN 的 AUC 为 0.625885，比 MT-PHN 高 0.000184。
+
+phn:
+  source: /files/PHN.pdf#page=7
+  ref: 2
+  metric: Click prediction · AUC
+  metric_zh: 点击率预测 · AUC
+  cases:
+    - label: Criteo
+      axis: [0.807, 0.813]
+      points: [[PHN, "0.812039"], [DCNV2, "0.811139"], [DeepFM, "0.807686"]]
+      note: PHN reached 0.812039 AUC on the Criteo test set, 0.000900 above DCNV2, the strongest baseline in this comparison.
+      note_zh: 在 Criteo 测试集上，PHN 的 AUC 为 0.812039，比表现最好的基线 DCNV2 高 0.000900。
+    - label: Avazu
+      axis: [0.792, 0.7965]
+      points: [[PHN, "0.795964"], [FiBiNET, "0.794850"], [DeepFM, "0.792856"]]
+      note: On the Avazu test set, PHN achieved 0.795964 AUC. The strongest baseline, FiBiNET, reached 0.794850.
+      note_zh: 在 Avazu 测试集上，PHN 的 AUC 为 0.795964，表现最好的基线 FiBiNET 为 0.794850。
+
+mesic-3d:
+  source: /files/MESIC-3D.pdf#page=9
+  ref: 3
+  metric: Temporal bone HRCT · Accuracy
+  metric_zh: 颞骨高分辨率 CT · 准确率
+  unit: "%"
+  cases:
+    - axis: [75, 100]
+      points: [[3D-CNN, "96.5"], [ShuffleNet, "82.9"], [ResNet, "80.6"]]
+      note: The 3D model classified middle ear CT scans with 96.5% accuracy, compared with 82.9% for ShuffleNet on the same data split.
+      note_zh: 在相同的数据划分下，三维模型对中耳 CT 影像的分类准确率为 96.5%，ShuffleNet 为 82.9%。
+
+mesic:
+  source: /files/MESIC.pdf#page=6
+  ref: 2
+  metric: Five-fold mean F1
+  metric_zh: 五折平均 F1
+  unit: "%"
+  cases:
+    - label: Left ear
+      zh: 左耳
+      axis: [80, 96]
+      points: [[MESIC, "89.7"], ["Wang & Li", "82.6"]]
+      note: MESIC reached a mean F1 of 89.7% on left-ear CT scans and 94.4% on right-ear scans, compared with 82.6% and 86.0% for the Inception-V3 baseline.
+      note_zh: MESIC 在左耳和右耳 CT 上的平均 F1 分别为 89.7% 和 94.4%，采用 Inception-V3 的对照模型分别为 82.6% 和 86.0%。
+    - label: Right ear
+      zh: 右耳
+      axis: [80, 96]
+      points: [[MESIC, "94.4"], ["Wang & Li", "86.0"]]
+      note: On right-ear CT scans, MESIC improved the mean F1 by 8.4 percentage points over the Inception-V3 baseline.
+      note_zh: 在右耳 CT 影像上，MESIC 的平均 F1 比采用 Inception-V3 的对照模型高 8.4 个百分点。
+
+hires:
+  metric: Whole-slide image retrieval
+  metric_zh: 全切片图像检索
+  cases:
+    - stats:
+        - [590×, Peak query speedup, 最高查询加速比]
+        - ["<1 ms", Latency at 10M patches, 千万图块检索延迟]
+      note: HIRES kept query latency below one millisecond on a database of ten million patches. Across experiments, the largest reported speedup was 590×.
+      note_zh: 在包含一千万个图块的数据库中，HIRES 的查询延迟低于 1 毫秒。在各组实验中，论文报告的最高查询加速比为 590 倍。
+
+scarnet:
+  metric: Single-step forecasting · RMSE
+  metric_zh: 单步预测 · 均方根误差
+  cases:
+    - stats:
+        - ["0.0632", Dataset 1, 数据集一]
+        - ["0.6901", Dataset 2, 数据集二]
+        - ["0.5416", Dataset 3, 数据集三]
+      note: SCARNet reduced single-step prediction error on all three datasets. The RMSE values follow the order in the abstract and use different scales.
+      note_zh: SCARNet 在三组数据上都降低了单步预测误差。均方根误差按原文摘要顺序列出，不同数据集的数值尺度不同。
+
+fafcnn:
+  source: https://arxiv.org/pdf/2307.12518#page=6
+  ref: II
+  metric: Pima Indians Diabetes · Accuracy
+  metric_zh: Pima Indians Diabetes · 准确率
+  unit: "%"
+  cases:
+    - axis: [80, 95]
+      points: [[FaFCNN, "93.1"], [FCNN, "88.3"], [DNN, "84.4"]]
+      note: With half the samples perturbed, FaFCNN averaged 93.1% accuracy over ten runs on the Pima Indians Diabetes dataset. FCNN averaged 88.3%.
+      note_zh: 在 Pima Indians Diabetes 数据集上，对一半样本施加扰动后，FaFCNN 十次实验的平均准确率为 93.1%，FCNN 为 88.3%。
+
+dadin:
+  source: https://arxiv.org/pdf/2305.12058#page=16
+  ref: 3
+  metric: Amazon · Mean AUC
+  metric_zh: Amazon · 平均 AUC
+  cases:
+    - axis: [0.66, 0.70]
+      points: [[DADIN++, "0.69738"], [MiNet, "0.69240"], [CSN, "0.66714"]]
+      note: In the Amazon cross-domain experiment, DADIN++ averaged 0.69738 AUC across ten random seeds, compared with 0.69240 for MiNet.
+      note_zh: 在 Amazon 跨域推荐实验中，使用十个随机种子时，DADIN++ 的平均 AUC 为 0.69738，MiNet 为 0.69240。
+
+omcnic:
+  ref: 1
+  metric: CSOMCN (L&R) · Validation accuracy
+  metric_zh: CSOMCN（双耳）· 验证集准确率
+  unit: "%"
+  cases:
+    - axis: [65, 85]
+      points: [[OMCNIC, "80.81"], [GIN + Feat, "78.05"], [GIN, "68.49"]]
+      note: On the six-class middle ear CT task, adding spatial coordinates to the feature model raised validation accuracy from 78.05% to 80.81%.
+      note_zh: 在中耳 CT 六分类任务中，加入空间坐标信息后，模型在验证集上的准确率从 78.05% 提高到 80.81%。
+
+pos-clasnet:
+  metric: Esophageal manometry · Test set
+  metric_zh: 食管测压图 · 测试集
+  cases:
+    - stats:
+        - ["93.25%", Test accuracy, 测试准确率]
+        - ["400", Test images, 测试图像数]
+      note: PoS-ClasNet classified contraction strength with 93.25% accuracy on 400 held-out high-resolution manometry images.
+      note_zh: 在 400 张高分辨率食管测压测试图像上，PoS-ClasNet 判别食管收缩强度的准确率为 93.25%。

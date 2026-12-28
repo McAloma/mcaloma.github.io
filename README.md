@@ -6,9 +6,10 @@
 
 - Edit the two introductions in `_pages/about.md` and the contact details in `_config.yml`.
 - Add news in reverse chronological order to `_data/news.yml`. The homepage displays the first three items. Use a quoted YYYY-MM month and an optional day.
-- Each paper has one entry in `_data/gear.yml` (short titles, bilingual overview, links, `tier`, topics, and permanent citation anchor) and a matching `id` in `_data/research.yml` (full citation, author list, group, and extra resources). The file order controls the shop and bibliography respectively.
+- Each paper has one entry in `_data/papers.yml` (short titles, bilingual overview, links, `tier`, topics, and permanent citation anchor) and a matching `id` in `_data/research.yml` (full citation, author list, group, and extra resources). The file order controls the homepage and bibliography respectively.
 - Use `data`, `rec`, and `imaging` for the topic filters. Multiple topics are allowed. An empty list keeps a paper in All only. The same filters apply on the homepage and Publications.
-- Store each paper’s pixel art in `images/pixel/<id>.webp` and `images/pixel/icon-<id>.webp`. Keep the demo in `assets/js/techniques.js` and its origin in `assets/js/workshop.js`. Each icon in Publications links back to `/#equip-<id>`.
+- Add a matching entry to `_data/results.yml` with a link to the source and a bilingual finding for each experiment. The first finding also appears on Publications. Use `points` with explicit axis limits for same-task comparisons, `stats` for independent measurements, or `image` for the retrieval examples. Quote numbers to preserve trailing zeros. The URICA image panels in `images/results/` come from Figure 5 of the [CVPR paper](https://mcaloma.github.io/URICA_page/static/pdfs/URICA_CVPR.pdf#page=8).
+- The homepage renders results in `_includes/showcase.html` and `_includes/result-figure.html`. Each Results link in Publications opens `/#paper-<id>`. The gold, violet, blue and green accents follow the paper’s `tier`.
 - Edit the navigation in `_data/navigation.yml`. The main sections use `_layouts/folio.html` and the homepage adds `_layouts/home.html`. The styles, language switch, night mode and menu are in `assets/css/folio.css` and `assets/js/folio.js`.
 
 ## Local preview

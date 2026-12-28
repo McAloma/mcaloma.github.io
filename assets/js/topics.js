@@ -1,11 +1,11 @@
-// The shop and the bibliography render the same topic tags on different elements.
+// The homepage and the bibliography render the same topic tags on different elements.
 (() => {
   const bar = document.querySelector('.topics');
   const buttons = bar.querySelectorAll('[data-topic]');
   const works = [...document.querySelectorAll('[data-topics]')];
   const groups = document.querySelectorAll('.paper-group');
   const count = document.querySelector('.paper-count');
-  const inventory = document.querySelector('.items');
+  const list = document.querySelector('.paper-list');
 
   function filter(button) {
     const topic = button.dataset.topic;
@@ -16,10 +16,9 @@
     for (const group of groups) group.hidden = !group.querySelector('[data-topics]:not([hidden])');
     const visible = works.filter(work => !work.hidden);
     if (count) count.textContent = visible.length;
-    if (inventory) {
-      inventory.dataset.filter = topic;
-      inventory.style.setProperty('--matches', visible.length);
-      inventory.dispatchEvent(new CustomEvent('filterpapers', {detail: visible}));
+    if (list) {
+      list.dataset.filter = topic;
+      list.dispatchEvent(new CustomEvent('filterpapers', {detail: visible}));
     } else if (document.querySelector('.work:target[hidden]')) {
       history.replaceState(history.state, '', location.pathname + location.search);
     }

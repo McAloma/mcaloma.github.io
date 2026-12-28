@@ -5,18 +5,20 @@
     {% include duo.html en=include.en zh=include.zh %}
   </h2>
   {% for work in papers %}
-    {% assign paper = site.data.gear | where: "id", work.id | first %}
+    {% assign paper = site.data.papers | where: "id", work.id | first %}
     {% assign destination = work.publisher | default: paper.project | default: paper.url %}
     {% assign code = work.code | default: paper.code %}
     <article class="work" id="{{ paper.anchor }}" data-tier="{{ paper.tier }}" data-topics="{{ paper.topics | join: ' ' }}">
-      <a class="work-icon" href="{{ '/' | relative_url }}#equip-{{ paper.id }}">
-        {% include paper-icon.html paper=paper %}
-        <span class="demo-link">{% include duo.html en="Demo" zh="看演示" %}</span>
+      <a class="work-result" href="{{ '/' | relative_url }}#paper-{{ paper.id }}">
+        <strong>{{ paper.name }}</strong>
+        <span>{% include duo.html en="Results" zh="查看结果" %}{% include glyph.html name="arrow" %}</span>
       </a>
       <div>
         <h3 lang="en"><a href="{{ destination }}">{{ work.title | escape }}</a></h3>
         <div class="authors">{{ work.authors | markdownify }}</div>
         <div class="citation">{{ work.citation | escape }}</div>
+        {% assign result = site.data.results[work.id].cases | first %}
+        <p class="finding">{% include duo.html en=result.note zh=result.note_zh %}</p>
         <div class="links">
           {% if paper.project %}<a href="{{ paper.project }}">{% include duo.html en="Project page" zh="项目主页" %}{% include glyph.html name="arrow" %}</a>{% endif %}
           <a href="{{ paper.url | relative_url }}">{% if paper.url contains '/files/' %}PDF{% elsif paper.url contains 'arxiv.org' %}{% include duo.html en="Preprint" zh="预印本" %}{% else %}{% include duo.html en="Paper" zh="论文" %}{% endif %}{% include glyph.html name="arrow" %}</a>

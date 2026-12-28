@@ -1,0 +1,125 @@
+<div class="showcase">
+  <div class="lab">
+    <div class="bench">
+      <section class="bio parchment" aria-labelledby="name">
+        <div class="identity">
+          <a class="portrait-link" href="{{ site.author.avatar | prepend: '/images/' | relative_url }}" aria-haspopup="dialog">
+            <span class="portrait-frame"><img width="1062" height="1172" src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="Ri Su" fetchpriority="high"></span>
+            <span class="sr-only">{% include duo.html en="View full photo" zh="查看完整照片" %}</span>
+          </a>
+          <div>
+            <h1 id="name">Ri Su <span lang="zh-CN">粟日</span></h1>
+            <div class="place">{% include glyph.html name="pin" %}{% include duo.html en=site.author.location zh="中国广州" %}</div>
+          </div>
+        </div>
+        {{ content }}
+        <div class="contacts">
+          <a href="mailto:{{ site.author.email }}">{% include glyph.html name="mail" %}{% include duo.html en="Email" zh="邮箱" %}</a>
+          <a href="https://github.com/{{ site.author.github }}">{% include glyph.html name="github" %}GitHub</a>
+          <a href="{{ site.author.orcid }}">{% include glyph.html name="orcid" %}ORCID</a>
+          <a href="{{ '/cv/' | relative_url }}">{% include glyph.html name="doc" %}{% include duo.html en="CV" zh="简历" %}</a>
+        </div>
+      </section>
+
+      <div class="reader" aria-hidden="true"></div>
+      <section class="screen" id="results" aria-labelledby="result-heading">
+        <h2 class="sr-only" id="result-heading">{% include duo.html en="Research results" zh="论文实验结果" %}</h2>
+        <div class="paging" hidden>
+          <button type="button" data-step="-1">{% include glyph.html name="arrow" %}<span class="sr-only">{% include duo.html en="Previous paper" zh="上一篇论文" %}</span></button>
+          <span class="position"></span>
+          <button type="button" data-step="1">{% include glyph.html name="arrow" %}<span class="sr-only">{% include duo.html en="Next paper" zh="下一篇论文" %}</span></button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          {% for paper in site.data.papers %}
+            {% assign result = site.data.results[paper.id] %}
+            <article data-result="{{ paper.id }}" data-tier="{{ paper.tier }}" {% unless forloop.first %}hidden{% endunless %}>
+              <header>
+                <h3>{{ paper.name }}</h3>
+                <span>{{ paper.venue }}</span>
+              </header>
+              <div class="experiment">
+                <div class="measure">
+                  <h4>{% if result.metric %}{% assign metric_zh = result.metric_zh | default: result.metric %}{% include duo.html en=result.metric zh=metric_zh %}{% else %}{% include duo.html en=paper.title zh=paper.title_zh %}{% endif %}</h4>
+                  {% if result.cases.size > 1 %}
+                    <label hidden>
+                      <span class="sr-only">{% include duo.html en="Select experiment" zh="选择实验" %}</span>
+                      <select>
+                        {% for sample in result.cases %}
+                          <option data-en="{{ sample.label }}" data-zh="{{ sample.zh | default: sample.label }}">{{ sample.label }}</option>
+                        {% endfor %}
+                      </select>
+                    </label>
+                  {% endif %}
+                </div>
+                {% for sample in result.cases %}
+                  <figure {% unless forloop.first %}hidden{% endunless %}>
+                    {% include result-figure.html %}
+                    <figcaption>{% include duo.html en=sample.note zh=sample.note_zh %}</figcaption>
+                  </figure>
+                {% endfor %}
+                <div class="links sources">
+                  {% if result.figure %}
+                    <a href="{{ result.figure }}">{% include duo.html en="Figure 5" zh="图 5" %}{% include glyph.html name="arrow" %}</a>
+                  {% endif %}
+                  {% assign source = result.source | default: paper.url %}
+                  <a href="{{ source | relative_url }}">
+                    {% if result.ref %}{% include duo.html en="Table" zh="表" %} {{ result.ref }}{% else %}{% include duo.html en="Abstract" zh="原文摘要" %}{% endif %}{% include glyph.html name="arrow" %}
+                  </a>
+                  {% if result.figure %}
+                    <button class="enlarge" type="button" aria-haspopup="dialog" hidden>
+                      <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg>
+                      {% include duo.html en="Enlarge images" zh="放大查看" %}
+                    </button>
+                  {% endif %}
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="papers" aria-labelledby="papers-title">
+    <div class="counter">
+      <div class="paper-index">
+        <div class="index-heading">
+          <h2 id="papers-title">{% include pixel-icon.html name="book" %}{% include duo.html en="Papers" zh="论文" %}</h2>
+          {% include topics.html %}
+        </div>
+        <div class="paper-list" data-filter="all" role="group" aria-labelledby="papers-title">
+          {% for paper in site.data.papers %}
+            <a data-select="{{ paper.id }}" data-topics="{{ paper.topics | join: ' ' }}" data-tier="{{ paper.tier }}" href="{{ '/publications/' | relative_url }}#{{ paper.anchor }}">
+              <strong>{{ paper.name }}</strong>
+              <span class="year">{{ paper.venue | split: ' · ' | first | split: ' ' | last }}</span>
+              <span class="topic-title">{% include duo.html en=paper.title zh=paper.title_zh %}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="details" id="overview">
+        {% for paper in site.data.papers %}
+          {% assign work = site.data.research | where: "id", paper.id | first %}
+          {% assign code = work.code | default: paper.code %}
+          <article data-paper="{{ paper.id }}" data-tier="{{ paper.tier }}" {% unless forloop.first %}hidden{% endunless %}>
+            <h3><a href="{{ '/publications/' | relative_url }}#{{ paper.anchor }}" lang="en">{{ work.title | escape }}</a></h3>
+            <p>{% include duo.html en=paper.summary zh=paper.summary_zh %}</p>
+            <div class="links">
+              <a href="{{ paper.url | relative_url }}">{% include duo.html en="Paper" zh="论文" %}{% include glyph.html name="arrow" %}</a>
+              {% if paper.project %}<a href="{{ paper.project }}">{% include duo.html en="Project" zh="项目主页" %}{% include glyph.html name="arrow" %}</a>{% endif %}
+              {% if code %}<a href="{{ code }}">{% include duo.html en="Code" zh="代码" %}{% include glyph.html name="arrow" %}</a>{% endif %}
+              <a href="{{ '/publications/' | relative_url }}#{{ paper.anchor }}">{% include duo.html en="Citation" zh="引用信息" %}{% include glyph.html name="arrow" %}</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</div>
+<dialog class="comparison" aria-labelledby="comparison-title">
+  <form method="dialog">
+    <h2 id="comparison-title"></h2>
+    <button autofocus>{% include glyph.html name="close" %}<span class="sr-only">{% include duo.html en="Close" zh="关闭" %}</span></button>
+  </form>
+  <div class="retrieval"></div>
+</dialog>

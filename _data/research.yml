@@ -1,4 +1,4 @@
-# In citation order. The id joins each record to its Paper Shop entry.
+# In citation order. The id joins each record to its homepage entry.
 - id: urica
   group: selected
   title: "URICA: A Uniformity Region Affine Identifier Capture Algorithm for Arbitrary Region Retrieval in Pathology Images"

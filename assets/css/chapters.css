@@ -63,7 +63,7 @@
 }
 .prose h2 .zh { font-size: .9em; letter-spacing: 0; }
 
-/* Papers keep their full citations and the shop's clickable pixel icons. */
+/* Publication results link to their comparison on the homepage. */
 .catalog-tools { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
 .catalog-count { color: var(--muted); font-weight: 580; font-size: .92rem; }
 .paper-count { color: var(--ink); font: 700 1.25rem var(--pixel); }
@@ -71,7 +71,7 @@
 .paper-group { margin-bottom: 1.5rem; }
 .paper-group .work {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
+  grid-template-columns: 120px minmax(0, 1fr);
   align-items: start;
   padding: 1.42rem .55rem;
   gap: 1.7rem;
@@ -81,34 +81,26 @@
 .prose .work img { margin: 0; }
 .work h3 a { color: inherit; }
 .work h3 a:hover { color: var(--accent); }
-.work-icon {
+.work-result {
   display: flex;
+  align-items: flex-start;
   flex-direction: column;
-  align-items: center;
-  gap: .42rem;
-  line-height: 1;
-  text-align: center;
+  gap: .55rem;
+  padding: .7rem .7rem .72rem .88rem;
+  border-left: 4px solid var(--tier);
+  background: #2a2037;
+  border-radius: 2px 5px 5px 2px;
+  color: var(--tier);
+  line-height: 1.25;
 }
-.work-icon .slot { width: min(100%, 74px); }
-.work-icon .paper-name { color: var(--ink); font: 700 1.05rem/1.1 var(--pixel); }
-.demo-link {
-  display: flex;
-  gap: .32rem;
-  align-items: center;
-  font-size: .81rem;
-  font-weight: 700;
-}
-.demo-link::before {
-  content: "";
-  width: .7em;
-  height: .85em;
-  background: currentColor;
-  clip-path: polygon(0 0, 34% 0, 34% 15%, 66% 15%, 66% 33%, 100% 33%, 100% 67%, 66% 67%, 66% 85%, 34% 85%, 34% 100%, 0 100%);
-}
-.work-icon:hover { text-decoration: none; }
-.work-icon:is(:hover,:focus-visible) .slot { box-shadow: 0 0 0 2px #271629, 0 0 0 5px var(--gem); }
+.work-result strong { font: 700 1.01rem/1.2 var(--sans); color: inherit; }
+.work-result > span { color: #fff1d8; display: flex; align-items: center; font-weight: 600; gap: .4em; font-size: .85rem; }
+.work-result .glyph { width: 1em; height: 1em; }
+.work-result:hover { background: #44314f; text-decoration: none; }
+.work-result:hover > span { text-decoration: underline; }
 .prose .work h3 { font-family: var(--sans); font-size: 1.2rem; font-weight: 680; line-height: 1.34; letter-spacing: -.015em; margin: 0; }
 .prose .work p { margin: 0; max-width: none; }
+.prose .work .finding { margin-top: .55rem; font-size: .96rem; line-height: 1.5; }
 .authors { margin: .42rem 0 .1rem; }
 .citation { color: var(--muted); font-size: .93rem; }
 .work .links { gap: .4rem 1.35rem; margin-top: .45rem; }
@@ -193,10 +185,8 @@
   .prose.page-width { margin-block: 1.8rem 3.2rem; }
   .chapter-banner::before { background-position-x: calc(var(--focus) - 3%); }
   .banner-404 .chapter-sign { max-width: 48%; text-wrap: balance; }
-  .paper-group .work { grid-template-columns: 70px minmax(0, 1fr); gap: 1rem; padding: 1.35rem 0; }
-  .work-icon .slot { width: 58px; }
-  .work-icon .paper-name { font-size: .9rem; }
-  .work-icon .demo-link { font-size: .75rem; }
+  .paper-group .work { grid-template-columns: 1fr; gap: .65rem; padding: 1.25rem 0; }
+  .work-result { flex-direction: row; align-items: center; gap: 1rem; padding: .38rem .68rem; width: fit-content; }
   .prose .work h3 { font-size: 1.08rem; }
   .authors, .citation { font-size: .91rem; }
   .work .links { gap: .38rem .92rem; }
@@ -213,13 +203,6 @@
   .entry > .pixel-icon { width: 2.32rem; height: 2.32rem; }
 }
 @media (max-width: 540px) {
-  .paper-group .work { grid-template-columns: 72px 1fr; gap: .32rem .85rem; align-items: center; }
-  .paper-group .work > div { display: contents; }
-  .work .authors, .work .citation, .work .links { grid-column: 1 / -1; }
-  .work-icon { gap: .32rem; }
-  .work .authors { margin-bottom: 0; }
-  .work-icon .paper-name { overflow-wrap: normal; }
-
   .prose .entry.with-photo { display: flex; flex-direction: column; align-items: stretch; }
   .prose .entry:not(.with-photo) { align-items: start; gap: .68rem; }
   .prose .entry h2 .zh { word-break: keep-all; }
@@ -231,7 +214,7 @@
 }
 @media print {
   .chapter-banner { border: 0; background: none; box-shadow: none; }
-  .chapter-banner::before, .chapter-sign.back, .catalog-tools, .work-icon, .prose .pixel-icon, .work details { display: none; }
+  .chapter-banner::before, .chapter-sign.back, .catalog-tools, .work-result, .prose .pixel-icon, .work details { display: none; }
   .chapter-banner .page-width { min-height: 0; }
   .chapter-sign { color: black; background: none; box-shadow: none; text-shadow: none; border: 0; padding: 0; }
   .prose.page-width { margin: 1rem auto; }
